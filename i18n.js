@@ -100,8 +100,8 @@ const I18N = {
 
     "import.west.title": "أمريكا وأوروبا",
     "import.west.desc":
-      "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا Sky Net دون تحميلك مصاريف التخليص الجمركي.",
-    "import.west.tag": "عبر وكيلنا Sky Net",
+      "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا SkyNet دون تحميلك مصاريف التخليص الجمركي.",
+    "import.west.tag": "عبر وكيلنا SkyNet",
 
     "import.docs.title": "المستندات المطلوبة للاستيراد",
     "import.docs.desc":
@@ -210,7 +210,7 @@ const I18N = {
       "راسلنا على واتساب فنرسل لك عنوان مستودعنا في الدولة التي ستشتري منها. اجعل هذا العنوان هو عنوان التسليم عند الشراء، ونتولى نحن التجميع والشحن والتخليص والتسليم حتى بابك.",
     "faq.q3": "هل تقدمون تخليص جمركي؟",
     "faq.a3":
-      "نعم، تخليص كامل بمعرفتنا في الصادر والوارد حسب متطلبات بلد الوجهة. وفي الشحن إلى أوروبا عبر وكيلنا Sky Net لا يتحمل العميل مصاريف التخليص.",
+      "نعم، تخليص كامل بمعرفتنا في الصادر والوارد حسب متطلبات بلد الوجهة. وفي الشحن إلى أوروبا عبر وكيلنا SkyNet لا يتحمل العميل مصاريف التخليص.",
     "faq.q4": "كم ستكون الرسوم الجمركية على شحنتي الواردة؟",
     "faq.a4":
       "تعتمد على نوع الصنف وقيمته وبلد المنشأ. أرسل لنا فاتورة الشراء أو رابط المنتج قبل الشحن، ونعطيك تقديراً للرسوم حتى تقرر على أساس واضح.",
@@ -251,6 +251,9 @@ const I18N = {
     "contact.facebookTitle": "Facebook",
     "contact.facebookDesc": "تابعنا على فيسبوك",
     "contact.facebookAria": "تابعنا على فيسبوك",
+    "contact.hoursTitle": "مواعيد العمل",
+    "contact.hoursDesc": "يوميًا من 12:00 ظهرًا حتى 8:00 مساءً، والجمعة مغلق",
+    "contact.hoursAria": "مواعيد العمل",
 
     /* ---------- Tracking modal ---------- */
     "track.modal.title": "شحنتك جاهزة للعرض",
@@ -274,6 +277,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "جميع الحقوق محفوظة",
     "footer.license": "رخصة بريد رقم 64 | شحن دولي صادر ووارد",
+    "footer.nap": "263 المحور المركزي، ميدان النجدة، 6 أكتوبر — +20 155 056 4589",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "الرجاء إدخال رقم التتبع",
@@ -395,8 +399,8 @@ const I18N = {
 
     "import.west.title": "USA & Europe",
     "import.west.desc":
-      "Amazon US purchases shipped to Egypt, plus European origins via our agent Sky Net — with no customs clearance charges passed on to you.",
-    "import.west.tag": "Via our agent Sky Net",
+      "Amazon US purchases shipped to Egypt, plus European origins via our agent SkyNet — with no customs clearance charges passed on to you.",
+    "import.west.tag": "Via our agent SkyNet",
 
     "import.docs.title": "Documents Required to Import",
     "import.docs.desc":
@@ -508,7 +512,7 @@ const I18N = {
       "Message us on WhatsApp and we'll send you our warehouse address in the country you're buying from. Use that as your delivery address at checkout, and we handle consolidation, freight, clearance and delivery to your door.",
     "faq.q3": "Do you handle customs clearance?",
     "faq.a3":
-      "Yes — full in-house clearance for both export and import, according to the destination country's requirements. For shipments to Europe via our agent Sky Net, clearance charges are not passed on to the customer.",
+      "Yes — full in-house clearance for both export and import, according to the destination country's requirements. For shipments to Europe via our agent SkyNet, clearance charges are not passed on to the customer.",
     "faq.q4": "What customs duty will I pay on my import?",
     "faq.a4":
       "It depends on the item type, its value and country of origin. Send us the purchase invoice or product link before shipping and we'll give you a duty estimate so you can decide with full visibility.",
@@ -550,6 +554,9 @@ const I18N = {
     "contact.facebookTitle": "Facebook",
     "contact.facebookDesc": "Follow us on Facebook",
     "contact.facebookAria": "Follow us on Facebook",
+    "contact.hoursTitle": "Working Hours",
+    "contact.hoursDesc": "Daily from 12:00 PM to 8:00 PM, closed on Friday",
+    "contact.hoursAria": "Working hours",
 
     /* ---------- Tracking modal ---------- */
     "track.modal.title": "Your shipment is ready to view",
@@ -573,6 +580,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "All rights reserved",
     "footer.license": "Postal Licence No. 64 | Trusted export & import freight",
+    "footer.nap": "263 Central Corridor, Medan El Nagda, 6th of October — +20 155 056 4589",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "Please enter a tracking number",
