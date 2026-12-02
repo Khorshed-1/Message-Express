@@ -2252,58 +2252,6 @@ button.contact-box {
   margin-bottom: 24px !important;
 }
 
-/* Wide tracking modal with the carrier page embedded inside it */
-.modal-box--wide {
-  max-width: 960px;
-  padding: 40px 30px 30px;
-  text-align: start;
-}
-
-.modal-box--wide h3,
-.modal-box--wide .track-logo {
-  text-align: center;
-}
-
-.track-frame-wrap {
-  position: relative;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--bg-light);
-  margin-bottom: 18px;
-}
-
-.track-frame {
-  display: block;
-  width: 100%;
-  height: 55vh;
-  min-height: 320px;
-  border: 0;
-  background: var(--white);
-}
-
-.track-loading {
-  padding: 40px 20px;
-  text-align: center;
-  color: var(--text-light);
-  font-weight: 700;
-}
-
-.track-loading[hidden] {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .modal-box--wide {
-    padding: 36px 16px 22px;
-  }
-
-  .track-frame {
-    height: 60vh;
-    min-height: 280px;
-  }
-}
-
 /* ==========================================================================
    ADDED: import landing pages (/import-from-china, /import-from-uae,
    /amazon-shipping). Reuses the existing card, step, FAQ and CTA styles —
