@@ -219,7 +219,7 @@ const I18N = {
       "نعم، عبر رقم البوليصة من قسم التتبع في موقعنا، مع تحديث الحالة حتى التسليم النهائي.",
     "faq.q6": "ما المستندات المطلوبة؟",
     "faq.a6":
-      "تختلف حسب نوع الشحنة والوجهة. للوارد التجاري غالباً فاتورة الشراء وبيان المحتويات. نرسل لك القائمة الدقيقة بعد استلام التفاصيل.",
+      "تختلف حسب نوع الشحنة والوجهة. للوارد التجاري غالباً فاتورة الشراء وبيان المحتويات. نرسل لك القائمة الدقيقة بعد استلام التفاصيل. راجع دليل <a href=\"/import-documents\">المستندات المطلوبة للاستيراد إلى مصر</a>.",
     "faq.q7": "هل يوجد حد أدنى للوزن؟",
     "faq.a7":
       "لا. نقبل من الطرد الواحد وحتى الشحنات التجارية الكبيرة. أرسل الوزن والأبعاد على واتساب ونقترح عليك أنسب خيار.",
@@ -515,7 +515,7 @@ const I18N = {
       "Yes — through the tracking section on our site using your waybill number, with status updates through to final delivery.",
     "faq.q6": "What documents are required?",
     "faq.a6":
-      "It varies by shipment type and destination. Commercial imports usually need the purchase invoice and a packing list. We'll send you the exact list once we have your details.",
+      "It varies by shipment type and destination. Commercial imports usually need the purchase invoice and a packing list. We'll send you the exact list once we have your details. See our <a href=\"/import-documents\">guide to the documents required to import into Egypt</a>.",
     "faq.q7": "Is there a minimum weight?",
     "faq.a7":
       "No. We handle everything from a single parcel to large commercial consignments. Send us the weight and dimensions on WhatsApp and we'll recommend the best option.",
