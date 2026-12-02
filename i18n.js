@@ -266,6 +266,21 @@ const I18N = {
     "track.modal.note":
       "تُعرض حالة الشحنة على الموقع الرسمي لشركة الشحن، لضمان أن البيانات لحظية ودقيقة.",
 
+    /* ---------- DHL organised tracking result ---------- */
+    "track.results.loading": "جارٍ تحميل النتيجة…",
+    "track.results.notFound":
+      "رقم الشحنة مش موجود عند DHL، اتأكد من الرقم وحاول تاني.",
+    "track.results.error":
+      "مقدرناش نجيب النتيجة دلوقتي، افتحها على موقع DHL من الزرار تحت.",
+    "track.results.from": "من",
+    "track.results.to": "إلى",
+    "track.results.eta": "الوصول المتوقع",
+    "track.status.pre-transit": "تم استلام الشحنة",
+    "track.status.transit": "في الطريق",
+    "track.status.delivered": "تم التسليم",
+    "track.status.failure": "يوجد مشكلة في الشحنة",
+    "track.status.unknown": "الحالة غير معروفة",
+
     /* ---------- Modal ---------- */
     "modal.closeAria": "إغلاق",
     "modal.soon.title": "صفحتنا على فيسبوك قيد التجهيز",
@@ -568,6 +583,21 @@ const I18N = {
     "track.modal.copied": "Copied ✓",
     "track.modal.note":
       "Shipment status opens on the carrier's own site, so the information you see is live and accurate.",
+
+    /* ---------- DHL organised tracking result ---------- */
+    "track.results.loading": "Loading the result…",
+    "track.results.notFound":
+      "This tracking number was not found at DHL. Please check the number and try again.",
+    "track.results.error":
+      "We could not load the result right now. Open it on the DHL site with the button below.",
+    "track.results.from": "From",
+    "track.results.to": "To",
+    "track.results.eta": "Estimated delivery",
+    "track.status.pre-transit": "Shipment received",
+    "track.status.transit": "In transit",
+    "track.status.delivered": "Delivered",
+    "track.status.failure": "There is a problem with the shipment",
+    "track.status.unknown": "Status unknown",
 
     /* ---------- Modal ---------- */
     "modal.closeAria": "Close",
