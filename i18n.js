@@ -260,13 +260,11 @@ const I18N = {
     "track.modal.carrier": "شركة الشحن",
     "track.modal.number": "رقم التتبع",
     "track.modal.go": "عرض تفاصيل الشحنة",
-    "track.modal.openExternal": "فتح على موقع الشركة",
-    "track.modal.loading": "جارٍ تحميل نتيجة التتبع…",
     "track.modal.cancel": "إلغاء",
     "track.modal.copy": "نسخ الرقم",
     "track.modal.copied": "تم النسخ ✓",
     "track.modal.note":
-      "تُعرض حالة الشحنة هنا داخل الموقع من الموقع الرسمي لشركة الشحن، لضمان أن البيانات لحظية ودقيقة. لو النتيجة مش ظاهرة جوه النافذة، افتحها من الزرار تحت على موقع الشركة.",
+      "تُعرض حالة الشحنة على الموقع الرسمي لشركة الشحن، لضمان أن البيانات لحظية ودقيقة.",
 
     /* ---------- Modal ---------- */
     "modal.closeAria": "إغلاق",
@@ -565,13 +563,11 @@ const I18N = {
     "track.modal.carrier": "Carrier",
     "track.modal.number": "Tracking number",
     "track.modal.go": "View Shipment Details",
-    "track.modal.openExternal": "Open on the carrier's site",
-    "track.modal.loading": "Loading the tracking result…",
     "track.modal.cancel": "Cancel",
     "track.modal.copy": "Copy number",
     "track.modal.copied": "Copied ✓",
     "track.modal.note":
-      "Shipment status is shown here inside our site, from the carrier's own site, so the information you see is live and accurate. If the result does not appear inside the window, open it on the carrier's site with the button below.",
+      "Shipment status opens on the carrier's own site, so the information you see is live and accurate.",
 
     /* ---------- Modal ---------- */
     "modal.closeAria": "Close",

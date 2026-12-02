@@ -1081,7 +1081,7 @@
       aria-labelledby="trackModalTitle"
       hidden
     >
-      <div class="modal-box modal-box--wide" role="document">
+      <div class="modal-box" role="document">
         <button
           type="button"
           class="modal-close"
@@ -1117,24 +1117,9 @@
           </button>
         </div>
 
-        <div class="track-frame-wrap">
-          <div class="track-loading" id="trackModalLoading" data-i18n="track.modal.loading">
-            جارٍ تحميل نتيجة التتبع…
-          </div>
-          <iframe
-            id="trackModalFrame"
-            class="track-frame"
-            title="نتيجة التتبع"
-            sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
-            referrerpolicy="no-referrer"
-            loading="lazy"
-          ></iframe>
-        </div>
-
         <p class="track-note" data-i18n="track.modal.note">
-          تُعرض حالة الشحنة هنا داخل الموقع من الموقع الرسمي لشركة الشحن،
-          لضمان أن البيانات لحظية ودقيقة. لو النتيجة مش ظاهرة جوه النافذة،
-          افتحها من الزرار تحت على موقع الشركة.
+          تُعرض حالة الشحنة على الموقع الرسمي لشركة الشحن، لضمان أن البيانات
+          لحظية ودقيقة.
         </p>
 
         <div class="modal-actions">
@@ -1144,8 +1129,8 @@
             target="_blank"
             rel="noopener"
             class="modal-btn modal-btn-primary"
-            data-i18n="track.modal.openExternal"
-            >فتح على موقع الشركة</a
+            data-i18n="track.modal.go"
+            >عرض تفاصيل الشحنة</a
           >
           <button
             type="button"
@@ -1153,7 +1138,7 @@
             id="trackModalCancel"
             data-i18n="track.modal.cancel"
           >
-            إغلاق
+            إلغاء
           </button>
         </div>
       </div>
