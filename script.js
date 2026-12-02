@@ -262,6 +262,18 @@ function openTrackModal(carrier, logo, number, url) {
   const go = document.getElementById("trackModalGo");
   go.setAttribute("href", url);
 
+  // Load the carrier's own tracking page inside the modal, so the customer
+  // stays on our site. Some carriers block embedding (X-Frame-Options) —
+  // in that case the frame stays blank and the "open on carrier site"
+  // button below is the fallback; we cannot detect the block from here
+  // because the frame is cross-origin, so the fallback stays visible.
+  const frame = document.getElementById("trackModalFrame");
+  const loading = document.getElementById("trackModalLoading");
+  if (frame) {
+    if (loading) loading.hidden = false;
+    frame.setAttribute("src", url);
+  }
+
   // Reset the copy button label each time the modal opens
   const copyBtn = document.getElementById("trackModalCopy");
   if (copyBtn) copyBtn.textContent = t("track.modal.copy");
@@ -269,12 +281,15 @@ function openTrackModal(carrier, logo, number, url) {
   state.trackModalLastFocus = document.activeElement;
   modal.hidden = false;
   document.body.style.overflow = "hidden";
-  go.focus();
+  document.getElementById("trackModalClose")?.focus();
 }
 
 function closeTrackModal() {
   const modal = document.getElementById("trackModal");
   if (!modal || modal.hidden) return;
+  // Stop the embedded carrier page from keep loading in the background
+  const frame = document.getElementById("trackModalFrame");
+  if (frame) frame.removeAttribute("src");
   modal.hidden = true;
   document.body.style.overflow = "";
   state.trackModalLastFocus?.focus();
@@ -291,10 +306,19 @@ function initTrackModal() {
     .getElementById("trackModalCancel")
     ?.addEventListener("click", closeTrackModal);
 
-  // Close once the user has gone through to the carrier
-  document.getElementById("trackModalGo")?.addEventListener("click", () => {
-    setTimeout(closeTrackModal, 150);
-  });
+  // The "open on carrier site" button opens a new tab but leaves the
+  // modal open, so the customer can come back to the embedded result.
+  // No auto-close here on purpose.
+
+  // Hide the loading message once the embedded carrier page has loaded.
+  // (A carrier that blocks embedding still fires load with a blank/error
+  // page, so the fallback button below stays visible either way.)
+  document
+    .getElementById("trackModalFrame")
+    ?.addEventListener("load", () => {
+      const loading = document.getElementById("trackModalLoading");
+      if (loading) loading.hidden = true;
+    });
 
   // Copy the tracking number
   const copyBtn = document.getElementById("trackModalCopy");
