@@ -2253,6 +2253,107 @@ button.contact-box {
 }
 
 /* ==========================================================================
+   ADDED: organised DHL tracking result inside the tracking modal
+   ========================================================================== */
+.track-results {
+  background: var(--bg-light);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  text-align: start;
+}
+
+.track-results[hidden] {
+  display: none;
+}
+
+.track-results-loading {
+  text-align: center;
+  color: var(--text-light);
+  font-weight: 700;
+  margin: 0 !important;
+}
+
+.track-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.track-status-badge {
+  background: var(--primary-color);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.track-status-badge[data-code="delivered"] {
+  background: #1e7d32;
+}
+
+.track-status-badge[data-code="failure"] {
+  background: #b3261e;
+}
+
+.track-status-badge[data-code="pre-transit"] {
+  background: #8d6e00;
+}
+
+.track-status-desc {
+  color: var(--text-dark);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.track-route,
+.track-eta {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.track-timeline {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid #e6e6e6;
+}
+
+.track-timeline li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  line-height: 1.7;
+}
+
+.track-event-time {
+  color: var(--primary-color);
+  font-weight: 800;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.track-event-text {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.track-results-error {
+  color: #b3261e !important;
+  font-weight: 700;
+  margin: 0 !important;
+  text-align: center;
+}
+
+/* ==========================================================================
    ADDED: import landing pages (/import-from-china, /import-from-uae,
    /amazon-shipping). Reuses the existing card, step, FAQ and CTA styles —
    these are only the few pieces those pages add.

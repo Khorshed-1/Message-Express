@@ -237,9 +237,142 @@ function trackShipment() {
       trackingNumber,
       trackingUrls[state.selectedCompany],
     );
+    // DHL only (trial): fetch the organised result from our own server
+    // function instead of sending the customer to the DHL site. Every
+    // other carrier keeps the old confirmation modal + external link.
+    if (state.selectedCompany === "DHL") loadDhlResult(trackingNumber);
   } else {
     showNotification(t("msg.selectCompany"), "error");
   }
+}
+
+// ==================== DHL organised tracking result ====================
+// Calls our own /api/track-dhl (which holds the DHL API key server-side)
+// and renders the result as a timeline inside the modal. Any failure —
+// key not configured yet, number not found, carrier error — leaves the
+// modal exactly as it was: summary + link to the DHL site.
+async function loadDhlResult(number) {
+  const results = document.getElementById("trackModalResults");
+  const loading = document.getElementById("trackModalResultsLoading");
+  const body = document.getElementById("trackModalResultsBody");
+  const errorEl = document.getElementById("trackModalResultsError");
+  if (!results || !loading || !body || !errorEl) return;
+
+  const requestId = (state.trackRequestId = (state.trackRequestId || 0) + 1);
+  results.hidden = false;
+  loading.hidden = false;
+  body.hidden = true;
+  errorEl.hidden = true;
+
+  let res;
+  try {
+    res = await fetch(`/api/track-dhl?number=${encodeURIComponent(number)}`);
+  } catch (e) {
+    if (requestId !== state.trackRequestId) return;
+    results.hidden = true; // offline: fall back to the plain modal
+    return;
+  }
+  if (requestId !== state.trackRequestId) return; // modal reopened/closed
+
+  if (res.status === 503) {
+    // DHL key not configured yet — plain modal, no error shown
+    results.hidden = true;
+    return;
+  }
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (e) {
+    /* fall through to the generic error below */
+  }
+
+  if (!res.ok || !data || !data.status) {
+    loading.hidden = true;
+    errorEl.textContent =
+      res.status === 404
+        ? t("track.results.notFound")
+        : t("track.results.error");
+    errorEl.hidden = false;
+    return;
+  }
+
+  renderDhlResult(data);
+}
+
+function formatTrackTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString(
+    document.documentElement.lang === "ar" ? "ar-EG" : "en-GB",
+    { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" },
+  );
+}
+
+function renderDhlResult(data) {
+  const loading = document.getElementById("trackModalResultsLoading");
+  const body = document.getElementById("trackModalResultsBody");
+  const errorEl = document.getElementById("trackModalResultsError");
+  if (!loading || !body || !errorEl) return;
+
+  const statusKey = `track.status.${data.status.code || "unknown"}`;
+  const statusLabel = t(statusKey) === statusKey ? data.status.label : t(statusKey);
+
+  const badge = document.getElementById("trackModalStatusBadge");
+  badge.textContent = statusLabel;
+  badge.dataset.code = data.status.code || "unknown";
+
+  const desc = document.getElementById("trackModalStatusDesc");
+  desc.textContent = data.status.description || data.status.label || "";
+  const when = formatTrackTime(data.status.timestamp);
+  if (when && data.status.location) {
+    desc.textContent += ` — ${data.status.location}، ${when}`;
+  } else if (when) {
+    desc.textContent += ` — ${when}`;
+  }
+
+  const route = document.getElementById("trackModalRoute");
+  route.textContent =
+    data.origin && data.destination
+      ? `${t("track.results.from")} ${data.origin} ← ${t("track.results.to")} ${data.destination}`
+      : "";
+
+  const eta = document.getElementById("trackModalEta");
+  if (data.estimatedDelivery) {
+    eta.textContent = `${t("track.results.eta")}: ${formatTrackTime(data.estimatedDelivery)}`;
+    eta.hidden = false;
+  } else {
+    eta.hidden = true;
+  }
+
+  const timeline = document.getElementById("trackModalTimeline");
+  timeline.textContent = "";
+  (data.events || []).forEach((ev) => {
+    const li = document.createElement("li");
+    const time = document.createElement("span");
+    time.className = "track-event-time";
+    time.dir = "ltr";
+    time.textContent = formatTrackTime(ev.timestamp);
+    const text = document.createElement("span");
+    text.className = "track-event-text";
+    text.textContent =
+      ev.location && ev.description
+        ? `${ev.description} — ${ev.location}`
+        : ev.description || ev.location || "";
+    li.appendChild(time);
+    li.appendChild(text);
+    timeline.appendChild(li);
+  });
+
+  // The result is now shown inline, so the "opens on the carrier site"
+  // note no longer applies for this DHL lookup.
+  const note = document.getElementById("trackModalNote");
+  if (note) note.hidden = true;
+
+  loading.hidden = true;
+  errorEl.hidden = true;
+  body.hidden = false;
 }
 
 // ==================== Tracking Confirmation Modal ====================
@@ -262,6 +395,13 @@ function openTrackModal(carrier, logo, number, url) {
   const go = document.getElementById("trackModalGo");
   go.setAttribute("href", url);
 
+  // Reset the DHL results section each time the modal opens (it is only
+  // filled in again for DHL lookups via loadDhlResult)
+  const results = document.getElementById("trackModalResults");
+  if (results) results.hidden = true;
+  const note = document.getElementById("trackModalNote");
+  if (note) note.hidden = false;
+
   // Reset the copy button label each time the modal opens
   const copyBtn = document.getElementById("trackModalCopy");
   if (copyBtn) copyBtn.textContent = t("track.modal.copy");
@@ -275,6 +415,9 @@ function openTrackModal(carrier, logo, number, url) {
 function closeTrackModal() {
   const modal = document.getElementById("trackModal");
   if (!modal || modal.hidden) return;
+  // Invalidate any DHL result still loading, so a late response cannot
+  // fill the modal after it was closed or reopened for another number.
+  state.trackRequestId = (state.trackRequestId || 0) + 1;
   modal.hidden = true;
   document.body.style.overflow = "";
   state.trackModalLastFocus?.focus();
