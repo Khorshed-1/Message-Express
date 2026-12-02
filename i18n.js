@@ -103,6 +103,11 @@ const I18N = {
       "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا Sky Net دون تحميلك مصاريف التخليص الجمركي.",
     "import.west.tag": "عبر وكيلنا Sky Net",
 
+    "import.docs.title": "المستندات المطلوبة للاستيراد",
+    "import.docs.desc":
+      "دليل الأوراق المطلوبة للاستيراد إلى مصر: السجل التجاري، رقم ACID، الفاتورة وقائمة التعبئة وبوليصة الشحن وشهادة المنشأ.",
+    "import.docs.tag": "راجع أوراقك قبل الدفع",
+
     "import.how.title": "كيف تستورد معنا؟",
     "import.how.step1.title": "اطلب عنوان الاستلام",
     "import.how.step1.desc":
@@ -390,6 +395,11 @@ const I18N = {
     "import.west.desc":
       "Amazon US purchases shipped to Egypt, plus European origins via our agent Sky Net — with no customs clearance charges passed on to you.",
     "import.west.tag": "Via our agent Sky Net",
+
+    "import.docs.title": "Documents Required to Import",
+    "import.docs.desc":
+      "Your guide to the documents needed to import into Egypt: commercial register, ACID number, invoice, packing list, bill of lading and certificate of origin.",
+    "import.docs.tag": "Check your papers before you pay",
 
     "import.how.title": "How importing with us works",
     "import.how.step1.title": "Request your address",
