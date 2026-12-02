@@ -431,20 +431,16 @@ function initContactForm() {
       return;
     }
 
-    // Show success message
-    const successMsg = document.getElementById("successMessage");
-    if (successMsg) {
-      successMsg.classList.add("show");
-      setTimeout(() => successMsg.classList.remove("show"), 5000);
-    }
+    // No server endpoint exists for this form, so send it the same way as
+    // the quote form: open WhatsApp with the visitor's details prefilled.
+    const message = `${t("msg.waGreeting")}\n\n📝 ${t("msg.waName")}: ${formData.name}\n📧 ${t("msg.waEmail")}: ${formData.email}\n📞 ${t("msg.waPhone")}: ${formData.phone}\n💬 ${t("msg.waMessage")}: ${formData.message}`;
+
+    const waURL = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(waURL, "_blank", "noopener,noreferrer");
 
     // Reset form
     event.target.reset();
-
-    console.log("Form data:", formData);
-
-    // TODO: Send to server
-    // sendToServer(formData);
+    showNotification(t("msg.waOpening"), "success");
   });
 }
 
