@@ -85,51 +85,66 @@ function initMobileMenu() {
 
   if (!menuToggle || !navMenu) return;
 
+  const resetHamburger = () => {
+    const spans = menuToggle.querySelectorAll("span");
+    spans[0].style.transform = "";
+    spans[1].style.opacity = "";
+    spans[2].style.transform = "";
+  };
+
+  const closeMenu = () => {
+    navMenu.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    resetHamburger();
+    // Collapse any open dropdown submenu
+    navMenu.querySelectorAll(".has-dropdown.open").forEach((item) => {
+      item.classList.remove("open");
+      const toggle = item.querySelector(".dropdown-toggle");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  };
+
   // Toggle menu on button click
   menuToggle.addEventListener("click", (e) => {
     e.stopPropagation();
-    navMenu.classList.toggle("active");
-    const isExpanded = navMenu.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", isExpanded);
+    const willOpen = !navMenu.classList.contains("active");
+    if (willOpen) {
+      navMenu.classList.add("active");
+      menuToggle.setAttribute("aria-expanded", "true");
 
-    // Animate hamburger icon
-    const spans = menuToggle.querySelectorAll("span");
-    if (isExpanded) {
+      // Animate hamburger icon
+      const spans = menuToggle.querySelectorAll("span");
       spans[0].style.transform = "rotate(45deg) translateY(8px)";
       spans[1].style.opacity = "0";
       spans[2].style.transform = "rotate(-45deg) translateY(-8px)";
     } else {
-      spans[0].style.transform = "";
-      spans[1].style.opacity = "";
-      spans[2].style.transform = "";
+      closeMenu();
     }
   });
 
-  // Close menu when clicking on a link
-  navMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navMenu.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-
-      // Reset hamburger icon
-      const spans = menuToggle.querySelectorAll("span");
-      spans[0].style.transform = "";
-      spans[1].style.opacity = "";
-      spans[2].style.transform = "";
+  // Dropdown parent ("الوارد"): on mobile, first tap expands the submenu
+  // instead of navigating away; on desktop the link works as normal.
+  const dropdownToggle = navMenu.querySelector(".dropdown-toggle");
+  if (dropdownToggle) {
+    dropdownToggle.addEventListener("click", (e) => {
+      if (!navMenu.classList.contains("active")) return;
+      e.preventDefault();
+      const parent = dropdownToggle.closest(".has-dropdown");
+      const isOpen = parent.classList.toggle("open");
+      dropdownToggle.setAttribute("aria-expanded", String(isOpen));
     });
+  }
+
+  // Close menu when clicking on a link (except the dropdown toggle above)
+  navMenu.querySelectorAll("a").forEach((link) => {
+    if (link.classList.contains("dropdown-toggle")) return;
+    link.addEventListener("click", closeMenu);
   });
 
   // Close menu when clicking outside
   document.addEventListener("click", (e) => {
     if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
-      navMenu.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-
-      // Reset hamburger icon
-      const spans = menuToggle.querySelectorAll("span");
-      spans[0].style.transform = "";
-      spans[1].style.opacity = "";
-      spans[2].style.transform = "";
+      closeMenu();
     }
   });
 }
