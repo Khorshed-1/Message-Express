@@ -777,6 +777,174 @@ nav ul li a:focus {
   outline: 2px solid var(--primary-color);
 }
 
+/* ==================== SkyNet Data-Only Result ==================== */
+/* Renders ONLY the tracking data (status + timeline) inside the page —
+   no SkyNet page, no iframe. Data comes from /api/track-skynet. */
+.skynet-result {
+  max-width: 560px;
+  margin: 24px auto 0;
+  text-align: right;
+}
+
+.track-result {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  text-align: right;
+}
+
+.result-head {
+  padding: 20px 24px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+}
+
+.result-head.delivered {
+  background: linear-gradient(135deg, #0baf05, #16a34a);
+}
+
+.result-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+
+.result-head p {
+  margin: 0;
+  opacity: 0.95;
+}
+
+.result-meta {
+  padding: 16px 24px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.98rem;
+}
+
+.result-meta b {
+  color: var(--primary-color);
+}
+
+.timeline-title {
+  padding: 18px 24px 0;
+  margin: 0;
+  text-align: right;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 18px 24px 24px;
+  text-align: right;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 28px 18px 0;
+  border-right: 3px solid #e5e5e5;
+}
+
+.timeline li:last-child {
+  border-right-color: transparent;
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ccc;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #ddd;
+}
+
+.timeline li.done::before {
+  background: var(--secondary-color);
+  box-shadow: 0 0 0 2px #bfe6bd;
+}
+
+.timeline li.done {
+  border-right-color: var(--secondary-color);
+}
+
+.timeline .ev-time {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.timeline .ev-status {
+  font-weight: 700;
+}
+
+.timeline .ev-loc {
+  color: #555;
+}
+
+.timeline .ev-notes {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.track-error {
+  background: #fff;
+  border: 2px solid #e11d48;
+  border-radius: 20px;
+  padding: 20px 24px;
+  text-align: right;
+}
+
+.track-error h3 {
+  margin: 0;
+  color: #e11d48;
+  font-size: 1.05rem;
+}
+
+.track-loading {
+  text-align: center;
+  color: #555;
+  padding: 12px 0;
+}
+
+[dir="ltr"] .skynet-result,
+[dir="ltr"] .track-result,
+[dir="ltr"] .track-error {
+  text-align: left;
+}
+
+[dir="ltr"] .timeline-title,
+[dir="ltr"] .timeline {
+  text-align: left;
+}
+
+[dir="ltr"] .timeline li {
+  padding: 0 0 18px 28px;
+  border-right: 0;
+  border-left: 3px solid #e5e5e5;
+}
+
+[dir="ltr"] .timeline li:last-child {
+  border-left-color: transparent;
+}
+
+[dir="ltr"] .timeline li::before {
+  right: auto;
+  left: -8px;
+}
+
+[dir="ltr"] .timeline li.done {
+  border-left-color: var(--secondary-color);
+}
+
 /* ==================== Quote & Contact Forms ==================== */
 .quote-section,
 .contact-section {
@@ -1072,6 +1240,16 @@ footer {
   text-align: center;
   padding: 30px 20px;
   font-size: 1rem;
+}
+
+/* Footer address looks like plain text, but taps open the business pin */
+.footer-address-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-address-link:hover {
+  text-decoration: underline;
 }
 
 /* ==================== Scroll to Top Button ==================== */

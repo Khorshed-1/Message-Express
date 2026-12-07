@@ -201,6 +201,15 @@ const I18N = {
     "tracking.numberLabel": "رقم التتبع",
     "tracking.placeholder": "اكتب رقم التتبع هنا",
     "tracking.btn": "تتبع الشحنة",
+    "skynet.loading": "جاري جلب بيانات الشحنة…",
+    "skynet.timeline": "خط سير الشحنة",
+    "skynet.carrier": "شركة الشحن",
+    "skynet.deliveredOn": "تم التسليم في",
+    "skynet.notFound":
+      "لم نجد شحنة سكاي نت بهذا الرقم. تأكد من الرقم وحاول مرة أخرى.",
+    "skynet.unavailable":
+      "تعذّر جلب بيانات الشحنة حالياً. حاول مرة أخرى بعد قليل.",
+    "skynet.invalid": "اكتب رقم شحنة سكاي نت (أرقام فقط).",
 
     /* ---------- Quote form ---------- */
     "quote.title": "اطلب عرض سعر مجاني",
@@ -305,7 +314,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "جميع الحقوق محفوظة",
     "footer.license": "رخصة بريد رقم 64 | شحن دولي صادر ووارد",
-    "footer.nap": "263 المحور المركزي، ميدان النجدة، 6 أكتوبر — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
+    "footer.nap": "<a class=\"footer-address-link\" href=\"https://www.google.com/maps/place/Message+Express/@29.96182326,30.93076614,17z\" target=\"_blank\" rel=\"noopener\">263 المحور المركزي، ميدان النجدة، 6 أكتوبر</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "الرجاء إدخال رقم التتبع",
@@ -531,6 +540,15 @@ const I18N = {
     "tracking.numberLabel": "Tracking number",
     "tracking.placeholder": "Enter your tracking number",
     "tracking.btn": "Track Shipment",
+    "skynet.loading": "Fetching shipment data…",
+    "skynet.timeline": "Shipment timeline",
+    "skynet.carrier": "Carrier",
+    "skynet.deliveredOn": "Delivered on",
+    "skynet.notFound":
+      "No SkyNet shipment found with this number. Check the number and try again.",
+    "skynet.unavailable":
+      "Could not fetch the shipment data right now. Please try again shortly.",
+    "skynet.invalid": "Enter a SkyNet tracking number (digits only).",
 
     /* ---------- Quote form ---------- */
     "quote.title": "Request a Free Quote",
@@ -636,7 +654,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "All rights reserved",
     "footer.license": "Postal Licence No. 64 | Trusted export & import freight",
-    "footer.nap": "263 Central Corridor, Medan El Nagda, 6th of October — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
+    "footer.nap": "<a class=\"footer-address-link\" href=\"https://www.google.com/maps/place/Message+Express/@29.96182326,30.93076614,17z\" target=\"_blank\" rel=\"noopener\">263 Central Corridor, Medan El Nagda, 6th of October</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "Please enter a tracking number",
