@@ -43,11 +43,21 @@
         <ul class="nav-menu">
           <li><a href="/" data-i18n="nav.home">الرئيسية</a></li>
           <li><a href="/#services" data-i18n="nav.services">خدماتنا</a></li>
-          <li><a href="/#import" data-i18n="nav.import">الوارد</a></li>
-          <li><a href="/#why-us" data-i18n="nav.whyUs">لماذا نحن</a></li>
+          <li class="has-dropdown">
+            <a href="/#import" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.import">الوارد</span> <span class="dropdown-chevron" aria-hidden="true">▾</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="/import-from-china" data-i18n="import.china.title">الصين</a></li>
+              <li><a href="/import-from-uae" data-i18n="import.uae.title">الإمارات</a></li>
+              <li><a href="/amazon-shipping" data-i18n="import.west.title">أمريكا وأوروبا</a></li>
+              <li><a href="/import-documents" data-i18n="import.docs.title">المستندات المطلوبة للاستيراد</a></li>
+            </ul>
+          </li>
+          <li><a href="/shipping-to-saudi" data-i18n="nav.export">الصادر</a></li>
+          <li><a href="/air-freight" data-i18n="nav.airFreight">الشحن الجوي</a></li>
+          <li><a href="/air-freight-pricing" data-i18n="nav.pricing">حساب السعر</a></li>
           <li><a href="/#tracking" data-i18n="nav.tracking">تتبع الشحنة</a></li>
-          <li><a href="/#quote" data-i18n="nav.quote">عرض سعر</a></li>
           <li><a href="/#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+          <li class="nav-cta-item"><a href="/#quote" class="header-cta" data-i18n="nav.quote">عرض سعر</a></li>
         </ul>
       </nav>
     </header>
