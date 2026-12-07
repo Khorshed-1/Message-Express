@@ -81,6 +81,12 @@ const I18N = {
     "services.land.imgAlt": "الشحن البري السريع",
     "services.land.btnAria": "اطلب عرض سعر للشحن البري",
 
+    "services.saudi.title": "الشحن إلى السعودية",
+    "services.saudi.desc":
+      "شحن صادر من مصر إلى السعودية والخليج: بري وجوي وبحري، مع التخليص الجمركي والتوصيل حتى الباب.",
+    "services.saudi.imgAlt": "الشحن إلى السعودية",
+    "services.saudi.btnAria": "اعرف المزيد عن الشحن إلى السعودية",
+
     /* ---------- Services — Import (الوارد) ---------- */
     "import.label": "الوارد",
     "import.title": "الوارد — من العالم إلى مصر",
@@ -107,6 +113,16 @@ const I18N = {
     "import.docs.desc":
       "دليل الأوراق المطلوبة للاستيراد إلى مصر: السجل التجاري، رقم ACID، الفاتورة وقائمة التعبئة وبوليصة الشحن وشهادة المنشأ.",
     "import.docs.tag": "راجع أوراقك قبل الدفع",
+
+    "import.air.title": "الشحن الجوي",
+    "import.air.desc":
+      "أسرع وسيلة شحن إلى مصر: من الصين والإمارات وأمريكا وأوروبا، من 3 إلى 7 أيام، مع التخليص الجمركي والتسليم حتى الباب.",
+    "import.air.tag": "الأسرع — 3 إلى 7 أيام",
+
+    "import.airprice.title": "أسعار الشحن الجوي",
+    "import.airprice.desc":
+      "إزاي بيتحسب سعر الكيلو؟ شرح الوزن الحجمي ونطاقات استرشادية، وحاسبة بسيطة — والسعر النهائي على واتساب.",
+    "import.airprice.tag": "احسب تكلفتك التقديرية",
 
     "import.how.title": "كيف تستورد معنا؟",
     "import.how.step1.title": "اطلب عنوان الاستلام",
@@ -380,6 +396,12 @@ const I18N = {
     "services.land.imgAlt": "Fast land freight",
     "services.land.btnAria": "Request a land freight quote",
 
+    "services.saudi.title": "Shipping to Saudi Arabia",
+    "services.saudi.desc":
+      "Outbound shipping from Egypt to Saudi Arabia and the Gulf: land, air and sea, with customs clearance and delivery to your door.",
+    "services.saudi.imgAlt": "Shipping to Saudi Arabia",
+    "services.saudi.btnAria": "Learn more about shipping to Saudi Arabia",
+
     /* ---------- Services — Import ---------- */
     "import.label": "Import",
     "import.title": "Import — From the World to Egypt",
@@ -406,6 +428,16 @@ const I18N = {
     "import.docs.desc":
       "Your guide to the documents needed to import into Egypt: commercial register, ACID number, invoice, packing list, bill of lading and certificate of origin.",
     "import.docs.tag": "Check your papers before you pay",
+
+    "import.air.title": "Air Freight",
+    "import.air.desc":
+      "The fastest way to ship to Egypt: from China, the UAE, the USA and Europe, in 3 to 7 days, with customs clearance and delivery to your door.",
+    "import.air.tag": "Fastest — 3 to 7 days",
+
+    "import.airprice.title": "Air Freight Prices",
+    "import.airprice.desc":
+      "How is the price per kg calculated? Volumetric weight explained, indicative ranges, and a simple calculator — with your final price on WhatsApp.",
+    "import.airprice.tag": "Estimate your cost",
 
     "import.how.title": "How importing with us works",
     "import.how.step1.title": "Request your address",
