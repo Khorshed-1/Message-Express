@@ -56,6 +56,7 @@ const I18N = {
     "hero.slide3Alt": "أسطول الشحن البري",
     "hero.slide4Alt": "خدمات الشحن الدولي",
     "hero.slide5Alt": "توصيل سريع حتى الباب",
+    "hero.slide6Alt": "مصر مركز للتصدير إلى العالم",
 
     /* ---------- Services — shared ---------- */
     "services.title": "خدماتنا",
@@ -397,6 +398,7 @@ const I18N = {
     "hero.slide3Alt": "Land freight fleet",
     "hero.slide4Alt": "International freight services",
     "hero.slide5Alt": "Fast door-to-door delivery",
+    "hero.slide6Alt": "Egypt, a global export hub",
 
     /* ---------- Services — shared ---------- */
     "services.title": "Our Services",
