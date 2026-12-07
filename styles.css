@@ -3323,3 +3323,212 @@ a.lane-link h3 {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Round 2 — 2026-12-07: mobile homepage fixes + calculator result wrapping.
+   Appended last so these rules win over every earlier mobile override.
+   Why the previous round looked unfixed on the phone check: the device
+   browser had cached the pre-fix stylesheet (its earlier check loaded
+   styles.css minutes before the fix was pushed), and the <=480px contact
+   grid below really was broken (auto-placement put the first <p> in the
+   40px column). This block restates the winning rules at every width.
+   ========================================================================== */
+
+/* Hero: no load fade-in — the big banner heading is solid immediately.
+   (The slide crossfade itself is untouched.) */
+.hero-title,
+.hero-subtitle,
+.hero-cta {
+  animation: none;
+}
+
+@media (max-width: 768px) {
+  /* Contact: restate the 2-per-row grid so it wins at 481–768px. */
+  #contact .contact-info-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  /* WhatsApp CTA: genuinely slim horizontal bar. */
+  #import .import-cta {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    text-align: start;
+  }
+
+  #import .import-cta-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #import .import-cta h3 {
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+
+  #import .import-cta p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  #import .import-cta-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* The two large gaps: padding-dominated — trim the paddings/margins
+     that actually make them, to normal spacing (not squeezed). */
+  .section-divider {
+    margin: 14px auto;
+  }
+
+  .tracking-section,
+  .faq-section {
+    padding-bottom: 28px;
+  }
+
+  #quote.quote-section,
+  #contact.contact-section {
+    padding-top: 28px;
+  }
+
+  .tracking-box {
+    margin-bottom: 0;
+  }
+
+  .faq-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Calculator result: let the value wrap inside the green box instead
+     of running off its edge (the nowrap on .calc-row strong was the
+     cause). Font size is unchanged. */
+  .calc-row {
+    flex-wrap: wrap;
+  }
+
+  .calc-row span {
+    min-width: 0;
+  }
+
+  .calc-row strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  /* Let page content scroll clear of the fixed back-to-top button. */
+  .lp-main {
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Why-choose: one full-width compact row per item. A 2-column grid is
+     too narrow here — the text wraps to 3–4 lines and each card stays
+     ~200px tall. Licence stays first, full width. */
+  .why-us-section .features-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .why-us-section .license-feature {
+    grid-column: 1 / -1;
+  }
+
+  /* Contact: one tight horizontal row per box. Explicit grid placement —
+     the previous 40px/1fr grid let the first <p> auto-place into the
+     40px column and wrap word by word. */
+  #contact .contact-info-boxes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #contact .contact-box {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 12px;
+    align-items: start;
+    text-align: start;
+    padding: 12px 14px;
+  }
+
+  #contact .contact-box .icon {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  #contact .contact-box .icon img,
+  #contact .contact-box .icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  #contact .contact-box h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 2px;
+    font-size: 0.95rem;
+  }
+
+  #contact .contact-box p {
+    grid-column: 2;
+    margin: 2px 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  #contact .contact-box p:nth-of-type(1) {
+    grid-row: 2;
+  }
+
+  #contact .contact-box p:nth-of-type(2) {
+    grid-row: 3;
+  }
+
+  /* WhatsApp CTA on the narrowest phones: hide the paragraph, keep the
+     title + full-width button — whole block ~100px, not ~200px. */
+  #import .import-cta {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  #import .import-cta-text {
+    flex: 1 1 100%;
+  }
+
+  #import .import-cta h3 {
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+
+  #import .import-cta p {
+    display: none;
+  }
+
+  #import .import-cta-btn {
+    flex: 1 1 100%;
+    text-align: center;
+    padding: 10px 16px;
+  }
+}
+
+/* Gulf destination card on the export page: full-width row under the
+   four destination cards, so the grid stays balanced. */
+.import-grid .import-card-wide {
+  grid-column: 1 / -1;
+}
