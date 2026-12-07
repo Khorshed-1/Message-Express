@@ -63,6 +63,9 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- AfterShip Track Button — loader (once, right after <body>) -->
+    <div id="as-root"></div>
+    <script>(function(e,t,n){var r,i=e.getElementsByTagName(t)[0];if(e.getElementById(n))return;r=e.createElement(t);r.id=n;r.src="https://button.aftership.com/all.js";i.parentNode.insertBefore(r,i)})(document,"script","aftership-jssdk")</script>
     <!-- Skip to main content for accessibility -->
     <a href="#main-content" class="skip-link" data-i18n="a11y.skipLink"
       >الانتقال إلى المحتوى الرئيسي</a
@@ -659,60 +662,21 @@
             اختر شركة الشحن ثم أدخل رقم التتبع
           </p>
 
-          <div class="custom-select-wrapper">
-            <button
-              class="custom-select"
-              onclick="toggleOptions()"
-              aria-haspopup="listbox"
-              aria-expanded="false"
-            >
-              <div class="selected-option">
-                <img
-                  id="selected-logo"
-                  src="images/Thing.png"
-                  data-i18n-alt="tracking.selectAlt"
-                  alt="اختر شركة الشحن"
-                  width="150"
-                  height="120"
-                />
-              </div>
-            </button>
-
-            <div class="options-list" id="options-list" role="listbox">
-              <div class="option" onclick="selectCompany('DHL', 'images/DHL.png')" role="option" aria-label="DHL">
-                <img src="images/DHL.png" alt="DHL" width="120" height="90" />
-              </div>
-              <div class="option" onclick="selectCompany('UPS', 'images/UPS.png')" role="option" aria-label="UPS">
-                <img src="images/UPS.png" alt="UPS" width="120" height="90" />
-              </div>
-              <div class="option" onclick="selectCompany('FedEx', 'images/FedEx.png')" role="option" aria-label="FedEx">
-                <img src="images/FedEx.png" alt="FedEx" width="120" height="90" />
-              </div>
-              <div class="option" onclick="selectCompany('Aramex', 'images/aramex.png')" role="option" aria-label="Aramex">
-                <img src="images/aramex.png" alt="Aramex" width="120" height="90" />
-              </div>
-              <div class="option" onclick="selectCompany('SkyNet', 'images/SkyNet.png')" role="option" aria-label="SkyNet">
-                <img src="images/SkyNet.png" alt="SkyNet" width="120" height="90" />
-              </div>
-            </div>
-          </div>
-
-          <div id="trackingInput" class="tracking-box" style="display: none">
-            <label for="trackingNumber" class="visually-hidden" data-i18n="tracking.numberLabel"
-              >رقم التتبع</label
-            >
-            <input
-              type="text"
-              id="trackingNumber"
-              data-i18n-placeholder="tracking.placeholder"
-              placeholder="اكتب رقم التتبع هنا"
-              data-i18n-aria-label="tracking.numberLabel"
-              aria-label="رقم التتبع"
-            />
-            <button class="track-btn" onclick="trackShipment()" data-i18n="tracking.btn">
-              تتبع الشحنة
-            </button>
-          </div>
+          <!-- AfterShip Track Button — visitor types the number; the result opens on AfterShip's tracking page -->
+          <div
+            class="as-track-button"
+            data-domain="track.aftership.com"
+            data-look-up-option="tracking-number"
+            data-size="large"
+            data-btn-label="Track"
+            data-btn-bg-color="16a34a"
+            data-btn-text-color="ffffff"
+            data-responsive="true"
+            data-center="true"
+          ></div>
+          <p class="tracking-subtitle" data-i18n="tracking.note">
+            النتيجة هتظهر على صفحة تتبع AfterShip — وبيعرف شركة الشحن لوحده من الرقم.
+          </p>
         </div>
       </section>
 
