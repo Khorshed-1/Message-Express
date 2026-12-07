@@ -93,6 +93,12 @@ const I18N = {
     "services.saudi.imgAlt": "الشحن إلى السعودية",
     "services.saudi.btnAria": "اعرف المزيد عن الشحن إلى السعودية",
 
+    "services.exportCard.title": "الشحن الصادر من مصر",
+    "services.exportCard.desc":
+      "شحن صادر من مصر إلى كل دول العالم: السعودية والإمارات وأمريكا وأوروبا — بري وجوي وبحري، مع التخليص الجمركي والتوصيل حتى الباب.",
+    "services.exportCard.imgAlt": "الشحن الصادر من مصر إلى العالم",
+    "services.exportCard.btnAria": "اعرف المزيد عن الشحن الصادر من مصر",
+
     /* ---------- Services — Import (الوارد) ---------- */
     "import.label": "الوارد",
     "import.title": "الوارد — من العالم إلى مصر",
@@ -413,6 +419,12 @@ const I18N = {
       "Outbound shipping from Egypt to Saudi Arabia and the Gulf: land, air and sea, with customs clearance and delivery to your door.",
     "services.saudi.imgAlt": "Shipping to Saudi Arabia",
     "services.saudi.btnAria": "Learn more about shipping to Saudi Arabia",
+
+    "services.exportCard.title": "Export Shipping from Egypt",
+    "services.exportCard.desc":
+      "Outbound shipping from Egypt to the world: Saudi Arabia, the UAE, the USA and Europe — land, air and sea, with customs clearance and delivery to your door.",
+    "services.exportCard.imgAlt": "Export shipping from Egypt to the world",
+    "services.exportCard.btnAria": "Learn more about export shipping from Egypt",
 
     /* ---------- Services — Import ---------- */
     "import.label": "Import",
