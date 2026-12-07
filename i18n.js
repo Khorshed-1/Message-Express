@@ -169,7 +169,7 @@ const I18N = {
     "import.cta.btn": "اطلب عنوان الاستلام",
 
     /* ---------- Why us ---------- */
-    "why.title": "لماذا تختار Message Express؟",
+    "why.title": "لماذا تختار Message Express؟",
     "why.license.title": "رخصة بريد رقم 64",
     "why.license.desc":
       "مرخصون رسمياً من البريد المصري — تتعامل مع جهة معتمدة، لا وسيط.",
@@ -510,7 +510,7 @@ const I18N = {
     "import.cta.btn": "Request a Receiving Address",
 
     /* ---------- Why us ---------- */
-    "why.title": "Why Choose Message Express?",
+    "why.title": "Why Choose Message Express?",
     "why.license.title": "Postal Licence No. 64",
     "why.license.desc":
       "Officially licensed by Egypt Post — you're dealing with an accredited operator, not a middleman.",
