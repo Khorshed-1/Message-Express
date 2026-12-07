@@ -327,7 +327,7 @@
         var lanes = {
           china: { min: 7.7, max: 14.3, cur: "$" },
           uae: { min: 33, max: null, cur: "AED" },
-          usa: null,
+          usa: { min: 77, max: null, cur: "$", flat: true },
           europe: null,
         };
 
@@ -350,12 +350,27 @@
             rangeEl.textContent =
               "$" + money(last.chg * lane.min) + " – $" + money(last.chg * lane.max);
           } else if (lane && lane.min) {
-            rangeEl.textContent =
-              t("pg.airprice.calcFrom") +
-              " " +
-              money(last.chg * lane.min) +
-              " " +
-              t("pg.airprice.calcAed");
+            if (lane.flat) {
+              // Flat "from" figure (e.g. USA: $77 for the first kg) — shown
+              // as-is, NOT multiplied by the chargeable weight.
+              var isEn = document.documentElement.lang === "en";
+              rangeEl.textContent =
+                t("pg.airprice.calcFrom") +
+                " " +
+                (isEn ? "$" + money(lane.min) : money(lane.min)) +
+                " " +
+                t("pg.airprice.calcFirstKg");
+            } else if (lane.cur === "$") {
+              rangeEl.textContent =
+                t("pg.airprice.calcFrom") + " $" + money(last.chg * lane.min);
+            } else {
+              rangeEl.textContent =
+                t("pg.airprice.calcFrom") +
+                " " +
+                money(last.chg * lane.min) +
+                " " +
+                t("pg.airprice.calcAed");
+            }
           } else {
             rangeEl.textContent = t("pg.airprice.calcNoRange");
           }
