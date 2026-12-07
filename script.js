@@ -122,18 +122,25 @@ function initMobileMenu() {
     }
   });
 
-  // Dropdown parent ("الوارد"): on mobile, first tap expands the submenu
-  // instead of navigating away; on desktop the link works as normal.
-  const dropdownToggle = navMenu.querySelector(".dropdown-toggle");
-  if (dropdownToggle) {
+  // Dropdown parents ("الوارد" / "الأسعار"): on mobile, first tap expands
+  // the submenu instead of navigating away; on desktop the link works as normal.
+  navMenu.querySelectorAll(".dropdown-toggle").forEach((dropdownToggle) => {
     dropdownToggle.addEventListener("click", (e) => {
       if (!navMenu.classList.contains("active")) return;
       e.preventDefault();
       const parent = dropdownToggle.closest(".has-dropdown");
+      // Close any other open submenu first
+      navMenu.querySelectorAll(".has-dropdown.open").forEach((item) => {
+        if (item !== parent) {
+          item.classList.remove("open");
+          const t = item.querySelector(".dropdown-toggle");
+          if (t) t.setAttribute("aria-expanded", "false");
+        }
+      });
       const isOpen = parent.classList.toggle("open");
       dropdownToggle.setAttribute("aria-expanded", String(isOpen));
     });
-  }
+  });
 
   // Close menu when clicking on a link (except the dropdown toggle above)
   navMenu.querySelectorAll("a").forEach((link) => {
