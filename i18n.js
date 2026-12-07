@@ -136,6 +136,11 @@ const I18N = {
       "إزاي بيتحسب سعر الكيلو؟ شرح الوزن الحجمي ونطاقات استرشادية، وحاسبة بسيطة — والسعر النهائي على واتساب.",
     "import.airprice.tag": "احسب تكلفتك التقديرية",
 
+    "import.aircalc.title": "الشحن الجوي — احسب سعرك",
+    "import.aircalc.desc":
+      "أسرع وسيلة شحن إلى مصر: من 3 إلى 7 أيام، مع التخليص الجمركي والتسليم حتى الباب — واحسب تكلفتك التقديرية بالحاسبة.",
+    "import.aircalc.tag": "احسب تكلفتك التقديرية",
+
     "import.how.title": "كيف تستورد معنا؟",
     "import.how.step1.title": "اطلب عنوان الاستلام",
     "import.how.step1.desc":
@@ -471,6 +476,11 @@ const I18N = {
     "import.airprice.desc":
       "How is the price per kg calculated? Volumetric weight explained, indicative ranges, and a simple calculator — with your final price on WhatsApp.",
     "import.airprice.tag": "Estimate your cost",
+
+    "import.aircalc.title": "Air Freight — Estimate Your Price",
+    "import.aircalc.desc":
+      "The fastest way to ship to Egypt: in 3 to 7 days, with customs clearance and delivery to your door — and estimate your cost with the calculator.",
+    "import.aircalc.tag": "Estimate your cost",
 
     "import.how.title": "How importing with us works",
     "import.how.step1.title": "Request your address",
