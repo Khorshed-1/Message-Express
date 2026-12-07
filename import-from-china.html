@@ -54,10 +54,15 @@
           </li>
           <li><a href="/shipping-to-saudi" data-i18n="nav.export">الصادر</a></li>
           <li><a href="/air-freight" data-i18n="nav.airFreight">الشحن الجوي</a></li>
-          <li><a href="/air-freight-pricing" data-i18n="nav.pricing">حساب السعر</a></li>
+          <li class="has-dropdown">
+            <a href="/air-freight-pricing" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.prices">الأسعار</span> <span class="dropdown-chevron" aria-hidden="true">▾</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="/air-freight-pricing" data-i18n="nav.estimate">احتساب السعر التقريبي</a></li>
+              <li><a href="/#quote" data-i18n="nav.requestQuote">طلب عرض سعر</a></li>
+            </ul>
+          </li>
           <li><a href="/#tracking" data-i18n="nav.tracking">تتبع الشحنة</a></li>
           <li><a href="/#contact" data-i18n="nav.contact">تواصل معنا</a></li>
-          <li><a href="/#quote" data-i18n="nav.quote">عرض سعر</a></li>
         </ul>
       </nav>
     </header>
