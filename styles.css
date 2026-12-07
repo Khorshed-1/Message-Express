@@ -2328,6 +2328,22 @@ button.contact-box {
   padding-top: 18px;
 }
 
+/* Prominent price note (prices are approximate and may change) */
+.price-note {
+  background: #fff7e0;
+  border: 2px solid #d9930d;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+  color: var(--text-dark);
+}
+
+.price-note strong {
+  color: var(--primary-color);
+}
+
 /* "Learn more" link on the homepage import cards */
 .import-more {
   display: block;
