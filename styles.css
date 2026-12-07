@@ -282,7 +282,7 @@ nav ul li a:focus {
     var(--primary-color),
     var(--secondary-color)
   );
-  margin: 60px auto;
+  margin: 36px auto;
   border-radius: 5px;
 }
 
@@ -295,7 +295,7 @@ nav ul li a:focus {
 
 /* ==================== Services Section ==================== */
 .services-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   text-align: center;
   background: var(--white);
 }
@@ -354,7 +354,7 @@ nav ul li a:focus {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 35px;
   max-width: 1200px;
-  margin: 50px auto 0;
+  margin: 40px auto 0;
 }
 
 .service-card {
@@ -423,7 +423,7 @@ nav ul li a:focus {
 
 /* ==================== Why Choose Us Section ==================== */
 .why-us-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f0 100%);
 }
 
@@ -432,7 +432,7 @@ nav ul li a:focus {
   font-weight: 800;
   color: var(--primary-color);
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
   position: relative;
 }
 
@@ -551,7 +551,7 @@ nav ul li a:focus {
 
 /* ==================== Clients Section ==================== */
 .clients-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   text-align: center;
   background: var(--white);
 }
@@ -566,7 +566,7 @@ nav ul li a:focus {
 .clients-subtitle {
   font-size: 1.1rem;
   color: var(--text-light);
-  margin-bottom: 50px;
+  margin-bottom: 32px;
 }
 
 .clients-grid {
@@ -612,7 +612,7 @@ nav ul li a:focus {
 
 /* ==================== Tracking Section ==================== */
 .tracking-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   text-align: center;
   background: var(--bg-light);
 }
@@ -627,7 +627,7 @@ nav ul li a:focus {
 .tracking-subtitle {
   color: var(--text-dark);
   font-size: 1.2rem;
-  margin-bottom: 50px;
+  margin-bottom: 32px;
 }
 
 .custom-select-wrapper {
@@ -954,7 +954,7 @@ nav ul li a:focus {
 /* ==================== Quote & Contact Forms ==================== */
 .quote-section,
 .contact-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
 }
 
 .quote-section {
@@ -1093,12 +1093,12 @@ nav ul li a:focus {
 
 /* ==================== FAQ Section ==================== */
 .faq-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   background: var(--bg-light);
 }
 
 .faq-container {
-  margin-top: 50px;
+  margin-top: 32px;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
@@ -1156,7 +1156,7 @@ nav ul li a:focus {
 
 /* ==================== Contact Info Boxes ==================== */
 .contact-info-section {
-  padding: 80px 20px;
+  padding: 64px 20px;
   background: var(--bg-light);
 }
 
@@ -1216,7 +1216,7 @@ nav ul li a:focus {
 
 /* ==================== Map ==================== */
 .map-section {
-  padding: 0 20px 80px;
+  padding: 0 20px 64px;
   background: var(--white);
 }
 
@@ -1720,7 +1720,7 @@ footer {
 /* ---------- Direction blocks (Export / Import headers) ---------- */
 .section-intro {
   max-width: 820px;
-  margin: 0 auto 45px;
+  margin: 0 auto 32px;
   text-align: center;
   font-size: 1.1rem;
   color: var(--text-light);
@@ -2762,4 +2762,271 @@ a.lane-link h3 {
 .phone-nowrap,
 .contact-box p[dir="ltr"] {
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Homepage cleanup 2026-12-07 — repetition + dead space (Youssef approved).
+   All rules are scoped to the homepage (#home, #services, #import, #contact,
+   .why-us-section, .clients-section) so the shared landing pages are untouched.
+   Spacing here is "normal, comfortable" — excessive gaps removed, the page
+   still breathes.
+   ========================================================================== */
+
+/* --- C. Hero scrim: the .slide::before overlay never renders on <img>
+   elements, so the white hero text sat directly on the graphic. A real
+   overlay on the slider fixes the contrast on desktop and mobile. --- */
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* --- A1. Export grid: 4 cards left — a balanced 2x2, no orphan row. --- */
+#services .services-grid {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 920px;
+}
+
+/* --- A2/A3. Import section: 4 cards, compact steps, slim CTA bar. --- */
+#import.import-section {
+  padding: 64px 0;
+}
+
+#import .import-grid {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 48px;
+}
+
+@media (min-width: 1024px) {
+  #import .import-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+#import .import-how-title {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+#import .import-steps {
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+#import .import-step {
+  padding: 20px 16px 16px;
+}
+
+#import .import-step .step-num {
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+#import .import-step h4 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+#import .import-step p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+#import .import-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: start;
+  padding: 26px 30px;
+}
+
+#import .import-cta-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#import .import-cta h3 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+#import .import-cta p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+#import .import-cta-btn {
+  flex-shrink: 0;
+  padding: 13px 32px;
+}
+
+/* --- A4. "Why choose us": 7 tall cards -> compact 2-column list.
+   Licence stays prominent as a full-width first row. --- */
+.why-us-section .section-title {
+  white-space: nowrap;
+}
+
+.why-us-section .features-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 920px;
+}
+
+.why-us-section .feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: start;
+  padding: 16px 18px;
+}
+
+.why-us-section .feature-item::before {
+  display: none;
+}
+
+.why-us-section .feature-item:hover {
+  transform: translateY(-4px);
+}
+
+.why-us-section .feature-icon {
+  font-size: 1.9rem;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  animation: none;
+}
+
+.why-us-section .feature-text {
+  min-width: 0;
+}
+
+.why-us-section .feature-item h3 {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.why-us-section .feature-item p {
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.why-us-section .license-feature {
+  grid-column: 1 / -1;
+  transform: none;
+}
+
+.why-us-section .license-feature:hover {
+  transform: translateY(-4px);
+}
+
+.why-us-section .license-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  animation: none;
+}
+
+/* --- A6. Partners: tall cards -> compact horizontal strip, logos in
+   full colour (the grayscale filter is what made the DHL logo look
+   faded — the file itself is a clean yellow/red logo). --- */
+.clients-section .clients-grid {
+  gap: 16px;
+}
+
+.clients-section .client-item {
+  width: auto;
+  height: 64px;
+  padding: 10px 24px;
+}
+
+.clients-section .client-item img {
+  max-width: 110px;
+  max-height: 44px;
+  filter: none;
+}
+
+.clients-section .client-item:hover {
+  transform: translateY(-4px);
+}
+
+/* --- A5. Contact info: tall cards -> compact strip inside #contact. --- */
+#contact .contact-info-boxes {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  max-width: 1200px;
+  margin-top: 40px;
+}
+
+#contact .contact-box {
+  padding: 20px 14px;
+}
+
+#contact .contact-box:hover {
+  transform: translateY(-4px);
+}
+
+#contact .contact-box .icon {
+  margin-bottom: 10px;
+}
+
+#contact .contact-box .icon img,
+#contact .contact-box .icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+#contact .contact-box h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+#contact .contact-box p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  #contact .contact-info-boxes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #services .services-grid,
+  #import .import-grid,
+  .why-us-section .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-us-section .section-title {
+    white-space: normal;
+    font-size: 1.7rem;
+  }
+
+  #import .import-cta {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+
+  #contact .contact-info-boxes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  #contact .contact-info-boxes {
+    grid-template-columns: 1fr;
+  }
 }
