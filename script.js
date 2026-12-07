@@ -232,6 +232,15 @@ function selectCompany(name, logo) {
   const trackingInput = document.getElementById("trackingInput");
   if (trackingInput) trackingInput.style.display = "block";
 
+  // Clear any previous SkyNet data-only result when the carrier changes
+  const skynetBox = document.getElementById("skynetResult");
+  if (skynetBox) {
+    skynetBox.innerHTML = "";
+    skynetBox.hidden = true;
+  }
+  lastSkynetData = null;
+  lastSkynetError = null;
+
   // Focus on tracking number input
   const trackingNumberInput = document.getElementById("trackingNumber");
   if (trackingNumberInput) {
@@ -251,12 +260,17 @@ function trackShipment() {
     return;
   }
 
+  // SkyNet: data-only result rendered inside the page (no modal, no carrier site)
+  if (state.selectedCompany === "SkyNet") {
+    trackSkynet(trackingNumber);
+    return;
+  }
+
   const trackingUrls = {
     DHL: `https://mydhl.express.dhl/eg/en/tracking.html#/results?id=${trackingNumber}`,
     UPS: `https://www.ups.com/track?loc=en_US&requester=ST&tracknum=${trackingNumber}`,
     FedEx: `https://www.fedex.com/fedextrack/?trknbr=${trackingNumber}`,
     Aramex: `https://www.aramex.com/in/en/track/shipments?ShipmentNumber=${trackingNumber}`,
-    SkyNet: `https://www.skynet.net/tracking_public?skybill=${trackingNumber}`,
   };
 
   if (trackingUrls[state.selectedCompany]) {
@@ -270,6 +284,118 @@ function trackShipment() {
     showNotification(t("msg.selectCompany"), "error");
   }
 }
+
+// ==================== SkyNet Data-Only Tracking ====================
+// SkyNet results render as DATA ONLY inside the page (status + timeline),
+// fetched server-side from SkyNet's public FrontierForce portal via
+// /api/track-skynet. No iframe, no SkyNet page, no account, no API key.
+// NOTE: unofficial scraping — if FrontierForce redesigns its results page
+// the parser may break and lookups return not_found/unavailable.
+let lastSkynetData = null;
+let lastSkynetError = null;
+
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[c]));
+}
+
+function skynetLang() {
+  return document.documentElement.lang === "en" ? "en" : "ar";
+}
+
+function fmtSkynetDate(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString(
+      skynetLang() === "ar" ? "ar-EG" : "en-GB",
+      {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      },
+    );
+  } catch (e) {
+    return iso;
+  }
+}
+
+function renderSkynetResult(d) {
+  lastSkynetData = d;
+  lastSkynetError = null;
+  const box = document.getElementById("skynetResult");
+  if (!box) return;
+  const ar = skynetLang() === "ar";
+  const headCls = d.delivered ? " delivered" : "";
+  const dateLine =
+    d.delivered && d.deliveredDate
+      ? `<p>${escHtml(t("skynet.deliveredOn"))}: <b>${escHtml(fmtSkynetDate(d.deliveredDate))}</b></p>`
+      : "";
+  const items = (d.events || [])
+    .map(
+      (e) =>
+        `<li class="done"><div class="ev-time">${escHtml(e.displayDate)} — ${escHtml(e.displayTime)}</div>` +
+        `<div class="ev-status">${escHtml(ar ? e.eventAr : e.event)}</div>` +
+        `<div class="ev-loc">${escHtml(e.location)}</div>` +
+        (e.notes ? `<div class="ev-notes">${escHtml(e.notes)}</div>` : "") +
+        `</li>`,
+    )
+    .join("");
+  box.innerHTML =
+    `<div class="track-result"><div class="result-head${headCls}"><h3>${escHtml(ar ? d.statusLabelAr : d.status)}</h3>` +
+    `<p dir="ltr">${escHtml(d.trackingNumber)}</p>${dateLine}</div>` +
+    `<div class="result-meta"><span><b>${escHtml(t("skynet.carrier"))}:</b> SkyNet Worldwide Express</span></div>` +
+    `<h4 class="timeline-title">${escHtml(t("skynet.timeline"))}</h4><ol class="timeline">${items}</ol></div>`;
+  box.hidden = false;
+}
+
+function renderSkynetError(code) {
+  lastSkynetError = code;
+  lastSkynetData = null;
+  const box = document.getElementById("skynetResult");
+  if (!box) return;
+  const msg =
+    code === "not_found"
+      ? t("skynet.notFound")
+      : code === "invalid_number"
+        ? t("skynet.invalid")
+        : t("skynet.unavailable");
+  box.innerHTML = `<div class="track-error"><h3>${escHtml(msg)}</h3></div>`;
+  box.hidden = false;
+}
+
+async function trackSkynet(number) {
+  const box = document.getElementById("skynetResult");
+  if (!box) return;
+  if (!/^\d{10,13}$/.test(number)) {
+    renderSkynetError("invalid_number");
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = `<div class="track-loading">${escHtml(t("skynet.loading"))}</div>`;
+  try {
+    const res = await fetch(
+      "/api/track-skynet?number=" + encodeURIComponent(number),
+    );
+    const data = await res.json();
+    if (data && data.ok) renderSkynetResult(data);
+    else renderSkynetError(data && data.code ? data.code : "unavailable");
+  } catch (e) {
+    renderSkynetError("unavailable");
+  }
+}
+
+// Re-render a shown SkyNet result in the newly selected language
+document.addEventListener("languagechange", () => {
+  if (lastSkynetData) renderSkynetResult(lastSkynetData);
+  else if (lastSkynetError) renderSkynetError(lastSkynetError);
+});
 
 // ==================== Tracking Confirmation Modal ====================
 function openTrackModal(carrier, logo, number, url) {
