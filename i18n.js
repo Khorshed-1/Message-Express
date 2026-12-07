@@ -196,12 +196,11 @@ const I18N = {
 
     /* ---------- Tracking ---------- */
     "tracking.title": "تتبع شحنتك",
-    "tracking.subtitle": "اكتب رقم التتبع فقط — مش محتاج تختار شركة الشحن",
+    "tracking.subtitle": "اختر شركة الشحن ثم أدخل رقم التتبع",
     "tracking.selectAlt": "اختر شركة الشحن",
     "tracking.numberLabel": "رقم التتبع",
     "tracking.placeholder": "اكتب رقم التتبع هنا",
     "tracking.btn": "تتبع الشحنة",
-    "tracking.note": "النتيجة هتظهر على صفحة تتبع AfterShip — وبيعرف شركة الشحن لوحده من الرقم.",
 
     /* ---------- Quote form ---------- */
     "quote.title": "اطلب عرض سعر مجاني",
@@ -527,12 +526,11 @@ const I18N = {
 
     /* ---------- Tracking ---------- */
     "tracking.title": "Track Your Shipment",
-    "tracking.subtitle": "Just enter your tracking number — no need to choose a carrier",
+    "tracking.subtitle": "Choose your carrier, then enter your tracking number",
     "tracking.selectAlt": "Choose a carrier",
     "tracking.numberLabel": "Tracking number",
     "tracking.placeholder": "Enter your tracking number",
     "tracking.btn": "Track Shipment",
-    "tracking.note": "The result opens on AfterShip's tracking page — it detects your carrier automatically from the number.",
 
     /* ---------- Quote form ---------- */
     "quote.title": "Request a Free Quote",
