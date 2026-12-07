@@ -126,7 +126,7 @@ header.scrolled .logo img {
 nav ul {
   display: flex;
   list-style: none;
-  gap: 30px;
+  gap: 22px;
   margin: 0;
   padding: 0;
 }
@@ -134,7 +134,7 @@ nav ul {
 nav ul li a {
   color: var(--text-dark);
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   position: relative;
   transition: var(--transition);
@@ -2463,4 +2463,138 @@ a.lane-link h3 {
 }
 .calc-result .import-cta-btn {
   margin-top: 20px;
+}
+
+/* ==========================================================================
+   ADDED 2026-12-07: header navigation rebuild — import dropdown + quote CTA
+   ========================================================================== */
+
+/* --- Import dropdown (desktop: hover / keyboard focus) --- */
+.nav-menu .has-dropdown {
+  position: relative;
+}
+
+.dropdown-chevron {
+  display: inline-block;
+  font-size: 0.75em;
+  margin-inline-start: 4px;
+  transition: transform 0.3s ease;
+}
+
+.has-dropdown:hover .dropdown-chevron,
+.has-dropdown:focus-within .dropdown-chevron,
+.has-dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: 240px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  padding: 8px 0;
+  list-style: none;
+  z-index: 10000;
+}
+
+.has-dropdown:hover > .dropdown-menu,
+.has-dropdown:focus-within > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 11px 18px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.dropdown-menu li a::after {
+  display: none;
+}
+
+/* --- Prominent header quote CTA --- */
+.nav-menu li a.header-cta {
+  display: inline-block;
+  padding: 10px 22px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.nav-menu li a.header-cta::after {
+  display: none;
+}
+
+.nav-menu li a.header-cta:hover,
+.nav-menu li a.header-cta:focus {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Keep the header on one line on smaller desktop widths --- */
+@media (max-width: 1280px) {
+  header {
+    padding: 0 3%;
+  }
+
+  nav ul {
+    gap: 16px;
+  }
+
+  nav ul li a {
+    font-size: 15px;
+  }
+
+  .logo img {
+    height: 52px;
+  }
+
+  .nav-menu li a.header-cta {
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+}
+
+/* --- Mobile: dropdown submenu + CTA inside the slide-down menu --- */
+@media (max-width: 768px) {
+  .has-dropdown.open .dropdown-menu {
+    display: block;
+    position: static;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .dropdown-menu li a {
+    padding-inline-start: 34px;
+    background: var(--bg-light);
+  }
+
+  .nav-menu li a.header-cta {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 12px 20px;
+    text-align: center;
+    padding: 14px 20px;
+  }
 }
