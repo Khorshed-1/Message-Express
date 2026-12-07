@@ -167,11 +167,19 @@
                   <option value="in-uae" data-i18n="pg.airprice.calcLane2">الإمارات ← مصر</option>
                   <option value="in-usa" data-i18n="pg.airprice.calcLane3">أمريكا ← مصر</option>
                   <option value="in-europe" data-i18n="pg.airprice.calcLane4">أوروبا ← مصر</option>
+                  <option value="in-other" data-i18n="pg.airprice.calcLaneOther">دولة أخرى</option>
                   <option value="out-saudi" data-i18n="pg.airprice.calcLaneOut1" hidden>مصر ← السعودية</option>
                   <option value="out-uae" data-i18n="pg.airprice.calcLaneOut2" hidden>مصر ← الإمارات</option>
                   <option value="out-usa" data-i18n="pg.airprice.calcLaneOut3" hidden>مصر ← أمريكا</option>
                   <option value="out-europe" data-i18n="pg.airprice.calcLaneOut4" hidden>مصر ← أوروبا</option>
+                  <option value="out-other" data-i18n="pg.airprice.calcLaneOther" hidden>دولة أخرى</option>
                 </select>
+              </div>
+            </div>
+            <div class="form-row" id="calcOtherRow" style="display:none">
+              <div class="form-group">
+                <label for="calcOtherCountry" data-i18n="pg.airprice.calcOtherLabel">اكتب اسم الدولة</label>
+                <input id="calcOtherCountry" name="otherCountry" type="text" autocomplete="off" data-i18n-placeholder="pg.airprice.calcOtherPh" placeholder="مثال: تركيا" />
               </div>
             </div>
             <div class="form-row">
@@ -196,6 +204,7 @@
               <div class="calc-row"><span data-i18n="pg.airprice.calcRange">النطاق السعري التقديري</span><strong id="calcRangeVal"></strong></div>
               <div class="price-note" data-i18n-html="pg.priceNote"><strong>ملحوظة مهمة:</strong> الأسعار المذكورة تقريبية وقابلة للزيادة أو النقصان حسب سعر الصرف والوزن وشركة الشحن، والسعر النهائي يُحدد بعد التواصل معنا على واتساب.</div>
               <p class="lp-note lp-note-muted" data-i18n="pg.airprice.calcNote">نطاق تقديري من أسعار السوق — يناير 2026، وليس سعراً نهائياً.</p>
+              <p id="calcOtherHint" class="calc-error" data-i18n="pg.airprice.calcOtherHint" hidden>اكتب اسم الدولة أولاً</p>
               <a id="calcWaBtn" href="https://wa.me/201550564589" target="_blank" rel="noopener" class="import-cta-btn" data-i18n="pg.airprice.calcWaBtn">أرسل التفاصيل على واتساب للسعر النهائي</a>
             </div>
           </form>
@@ -369,10 +378,34 @@
           "out-uae": { min: 396, max: 990, cur: "EGP" },
           "out-usa": null,
           "out-europe": null,
+          // "Other country" (typed by hand): no published rate — same
+          // no-range message as USA/Europe export; final price on WhatsApp.
+          "in-other": null,
+          "out-other": null,
         };
 
         var dirSel = document.getElementById("calcDir");
         var laneSel = document.getElementById("calcLane");
+        var otherRow = document.getElementById("calcOtherRow");
+        var otherInput = document.getElementById("calcOtherCountry");
+        var otherHint = document.getElementById("calcOtherHint");
+        var waBtn = document.getElementById("calcWaBtn");
+
+        function isOtherLane(lane) {
+          return lane === "in-other" || lane === "out-other";
+        }
+
+        // Show the country field only when an "other country" lane is
+        // chosen. (style.display, not hidden: .form-row sets display:grid
+        // and .import-cta-btn sets display:inline-block, both of which
+        // would override the hidden attribute.)
+        function toggleOther() {
+          otherRow.style.display = isOtherLane(laneSel.value) ? "" : "none";
+        }
+        laneSel.addEventListener("change", toggleOther);
+        otherInput.addEventListener("input", function () {
+          if (last) render();
+        });
 
         // Show only the lanes of the chosen direction; reset to the first
         // lane of that direction and clear any previous result.
@@ -386,6 +419,7 @@
             if (show && !first) first = opt;
           }
           if (first) laneSel.value = first.value;
+          toggleOther();
           last = null;
           result.hidden = true;
         }
@@ -423,7 +457,6 @@
             if (lane.flat) {
               // Flat "from" figure (e.g. USA: $77 for the first kg) — shown
               // as-is, NOT multiplied by the chargeable weight.
-              var isEn = document.documentElement.lang === "en";
               rangeEl.textContent =
                 t("pg.airprice.calcFrom") +
                 " " +
@@ -444,7 +477,26 @@
           } else {
             rangeEl.textContent = t("pg.airprice.calcNoRange");
           }
-          var laneLabel = document.getElementById("calcLane").selectedOptions[0].textContent;
+          // No country typed yet for an "other country" lane: show the hint
+          // instead of the WhatsApp button until the visitor types one.
+          var otherEmpty = isOtherLane(last.lane) && !otherInput.value.trim();
+          otherHint.hidden = !otherEmpty;
+          waBtn.style.display = otherEmpty ? "none" : "";
+          // "Other country": use the typed country name in the WhatsApp
+          // message (Egypt → country for export, country → Egypt for
+          // import), matching the arrow style of the listed lane labels.
+          var isEn = document.documentElement.lang === "en";
+          var laneLabel;
+          if (isOtherLane(last.lane)) {
+            var country = otherInput.value.trim();
+            if (last.lane === "out-other") {
+              laneLabel = isEn ? "Egypt → " + country : "مصر ← " + country;
+            } else {
+              laneLabel = isEn ? country + " → Egypt" : country + " ← مصر";
+            }
+          } else {
+            laneLabel = document.getElementById("calcLane").selectedOptions[0].textContent;
+          }
           var dirLabel = dirSel.selectedOptions[0].textContent;
           var msg =
             t("pg.airprice.calcWa") +
@@ -488,12 +540,10 @@
             fmtKg(last.chg) +
             " " +
             t("pg.airprice.calcKg");
-          document
-            .getElementById("calcWaBtn")
-            .setAttribute(
-              "href",
-              "https://wa.me/201550564589?text=" + encodeURIComponent(msg),
-            );
+          waBtn.setAttribute(
+            "href",
+            "https://wa.me/201550564589?text=" + encodeURIComponent(msg),
+          );
         }
 
         form.addEventListener("submit", function (e) {
