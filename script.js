@@ -311,7 +311,7 @@ function skynetLang() {
 function fmtSkynetDate(iso) {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleString(
+    const s = new Date(iso).toLocaleString(
       skynetLang() === "ar" ? "ar-EG" : "en-GB",
       {
         day: "numeric",
@@ -321,6 +321,10 @@ function fmtSkynetDate(iso) {
         minute: "2-digit",
       },
     );
+    // Keep the Arabic AM/PM marker (ص/م) glued to the time so it never
+    // wraps alone onto its own line on narrow screens. The non-breaking
+    // space renders as a normal space; wording and data are unchanged.
+    return s.replace(/ ([صم])$/, " $1");
   } catch (e) {
     return iso;
   }
@@ -340,7 +344,7 @@ function renderSkynetResult(d) {
   const items = (d.events || [])
     .map(
       (e) =>
-        `<li class="done"><div class="ev-time">${escHtml(e.displayDate)} — ${escHtml(e.displayTime)}</div>` +
+        `<li class="done"><div class="ev-time"><span class="nowrap">${escHtml(e.displayDate)}</span> — <span class="nowrap">${escHtml(e.displayTime)}</span></div>` +
         `<div class="ev-status">${escHtml(ar ? e.eventAr : e.event)}</div>` +
         `<div class="ev-loc">${escHtml(e.location)}</div>` +
         (e.notes ? `<div class="ev-notes">${escHtml(e.notes)}</div>` : "") +

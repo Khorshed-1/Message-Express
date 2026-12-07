@@ -882,6 +882,12 @@ nav ul li a:focus {
   color: #777;
 }
 
+/* Keep a date/time unit together so a day number or an AM/PM marker never
+   wraps alone onto its own line on narrow screens. */
+.track-result .nowrap {
+  white-space: nowrap;
+}
+
 .timeline .ev-status {
   font-weight: 700;
 }
