@@ -2541,10 +2541,14 @@ a.lane-link h3 {
 
 }
 
-/* --- Mobile: dropdown submenu + CTA inside the slide-down menu --- */
+/* --- Mobile: dropdown submenu inside the slide-down menu --- */
+/* Submenus must be in-flow here: they push the items below down and can
+   never overlay them. The old rule only covered .open, but a tap leaves
+   :hover (and focus) stuck on touch devices, so the desktop hover/focus
+   rules re-showed the submenu as an absolute overlay covering the items
+   below it. On mobile only a tap (.open) may show a submenu. */
 @media (max-width: 768px) {
-  .has-dropdown.open .dropdown-menu {
-    display: block;
+  .nav-menu .dropdown-menu {
     position: static;
     box-shadow: none;
     border-radius: 0;
@@ -2552,9 +2556,26 @@ a.lane-link h3 {
     min-width: 0;
   }
 
+  .has-dropdown:hover > .dropdown-menu,
+  .has-dropdown:focus-within > .dropdown-menu {
+    display: none;
+  }
+
+  .has-dropdown.open > .dropdown-menu {
+    display: block;
+  }
+
   .dropdown-menu li a {
     padding-inline-start: 34px;
     background: var(--bg-light);
   }
 
+}
+
+/* Phone numbers must never break mid-number (in RTL the "+20" ended up
+   alone on a line). The footer NAP keeps the number in a dir=ltr span
+   (see footer.nap in i18n.js); the homepage contact box already has dir=ltr. */
+.phone-nowrap,
+.contact-box p[dir="ltr"] {
+  white-space: nowrap;
 }

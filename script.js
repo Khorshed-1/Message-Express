@@ -109,6 +109,13 @@ function initMobileMenu() {
     e.stopPropagation();
     const willOpen = !navMenu.classList.contains("active");
     if (willOpen) {
+      // Always open with every submenu collapsed — never inherit a stale
+      // .open left behind by an earlier interaction.
+      navMenu.querySelectorAll(".has-dropdown.open").forEach((item) => {
+        item.classList.remove("open");
+        const toggle = item.querySelector(".dropdown-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      });
       navMenu.classList.add("active");
       menuToggle.setAttribute("aria-expanded", "true");
 
