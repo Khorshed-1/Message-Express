@@ -314,7 +314,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "جميع الحقوق محفوظة",
     "footer.license": "رخصة بريد رقم 64 | شحن دولي صادر ووارد",
-    "footer.nap": "<a class=\"footer-address-link\" href=\"https://www.google.com/maps/place/Message+Express/@29.96182326,30.93076614,17z\" target=\"_blank\" rel=\"noopener\">263 المحور المركزي، ميدان النجدة، 6 أكتوبر</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
+    "footer.nap": "<a class=\"footer-address-link\" href=\"https://maps.app.goo.gl/DrrsHL67AtoW55Ro6\" target=\"_blank\" rel=\"noopener\">263 المحور المركزي، ميدان النجدة، 6 أكتوبر</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "الرجاء إدخال رقم التتبع",
@@ -654,7 +654,7 @@ const I18N = {
     /* ---------- Footer ---------- */
     "footer.rights": "All rights reserved",
     "footer.license": "Postal Licence No. 64 | Trusted export & import freight",
-    "footer.nap": "<a class=\"footer-address-link\" href=\"https://www.google.com/maps/place/Message+Express/@29.96182326,30.93076614,17z\" target=\"_blank\" rel=\"noopener\">263 Central Corridor, Medan El Nagda, 6th of October</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
+    "footer.nap": "<a class=\"footer-address-link\" href=\"https://maps.app.goo.gl/DrrsHL67AtoW55Ro6\" target=\"_blank\" rel=\"noopener\">263 Central Corridor, Medan El Nagda, 6th of October</a> — <span dir=\"ltr\" class=\"phone-nowrap\">+20 155 056 4589</span>",
 
     /* ---------- JS messages ---------- */
     "msg.enterTracking": "Please enter a tracking number",
