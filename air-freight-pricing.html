@@ -129,8 +129,17 @@
           <p class="lp-note lp-note-muted" data-i18n="pg.airprice.tblN">هذه نطاقات أسعار سوقية استرشادية وليست أسعار Message Express. أسعارنا تتغير يومياً حسب سعر الصرف والوزن وشركة الشحن، والسعر النهائي لشحنتك نحدده لك على واتساب.</p>
 
           <h2 class="import-how-title" data-i18n="pg.airprice.calcT">حاسبة الشحن الجوي — احسب تكلفتك التقديرية</h2>
-          <p class="lp-note" data-i18n="pg.airprice.calcD">أدخل الوزن والأبعاد وخط الشحن، وسنحسب لك الوزن الحجمي والوزن الخاضع للرسوم والنطاق السعري التقديري. النتيجة تقديرية، والسعر النهائي نحدده لك على واتساب.</p>
+          <p class="lp-note" data-i18n="pg.airprice.calcD">اختر الاتجاه — وارد إلى مصر أو صادر من مصر — ثم أدخل الوزن والأبعاد وخط الشحن، وسنحسب لك الوزن الحجمي والوزن الخاضع للرسوم والنطاق السعري التقديري. النتيجة تقديرية، والسعر النهائي نحدده لك على واتساب.</p>
           <form id="calcForm" class="quote-form calc-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calcDir" data-i18n="pg.airprice.calcDir">الاتجاه</label>
+                <select id="calcDir" name="direction">
+                  <option value="in" selected data-i18n="pg.airprice.calcDirIn">وارد إلى مصر</option>
+                  <option value="out" data-i18n="pg.airprice.calcDirOut">صادر من مصر</option>
+                </select>
+              </div>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label for="calcWeight" data-i18n="pg.airprice.calcW">الوزن الفعلي (كجم)</label>
@@ -139,10 +148,14 @@
               <div class="form-group">
                 <label for="calcLane" data-i18n="pg.airprice.calcLane">خط الشحن</label>
                 <select id="calcLane" name="lane">
-                  <option value="china" data-i18n="pg.airprice.calcLane1">الصين ← مصر</option>
-                  <option value="uae" data-i18n="pg.airprice.calcLane2">الإمارات ← مصر</option>
-                  <option value="usa" data-i18n="pg.airprice.calcLane3">أمريكا ← مصر</option>
-                  <option value="europe" data-i18n="pg.airprice.calcLane4">أوروبا ← مصر</option>
+                  <option value="in-china" data-i18n="pg.airprice.calcLane1">الصين ← مصر</option>
+                  <option value="in-uae" data-i18n="pg.airprice.calcLane2">الإمارات ← مصر</option>
+                  <option value="in-usa" data-i18n="pg.airprice.calcLane3">أمريكا ← مصر</option>
+                  <option value="in-europe" data-i18n="pg.airprice.calcLane4">أوروبا ← مصر</option>
+                  <option value="out-saudi" data-i18n="pg.airprice.calcLaneOut1" hidden>مصر ← السعودية</option>
+                  <option value="out-uae" data-i18n="pg.airprice.calcLaneOut2" hidden>مصر ← الإمارات</option>
+                  <option value="out-usa" data-i18n="pg.airprice.calcLaneOut3" hidden>مصر ← أمريكا</option>
+                  <option value="out-europe" data-i18n="pg.airprice.calcLaneOut4" hidden>مصر ← أوروبا</option>
                 </select>
               </div>
             </div>
@@ -171,6 +184,7 @@
               <a id="calcWaBtn" href="https://wa.me/201550564589" target="_blank" rel="noopener" class="import-cta-btn" data-i18n="pg.airprice.calcWaBtn">أرسل التفاصيل على واتساب للسعر النهائي</a>
             </div>
           </form>
+          <p class="lp-note"><a href="/shipping-to-saudi" data-i18n="pg.airprice.calcSaudiLink">للتفاصيل الكاملة عن الشحن من مصر إلى السعودية — الطرق والمستندات — راجع صفحة الشحن إلى السعودية.</a></p>
 
           <h2 class="import-how-title" data-i18n="pg.airprice.faqT">أسئلة شائعة عن أسعار الشحن الجوي</h2>
           <div class="faq-container">
@@ -327,11 +341,41 @@
         var last = null;
 
         var lanes = {
-          china: { min: 7.7, max: 14.3, cur: "$" },
-          uae: { min: 33, max: null, cur: "AED" },
-          usa: { min: 77, max: null, cur: "$", flat: true },
-          europe: null,
+          // Keys are "<direction>-<destination>": in-* = import to Egypt
+          // (existing rates), out-* = export from Egypt. Export Saudi and
+          // UAE use the published Gulf comparison (Jan 2026): land
+          // 396–550 up to DHL 770–990 EGP/kg — full span 396–990.
+          // Export USA/Europe have no published rate: no-range message.
+          "in-china": { min: 7.7, max: 14.3, cur: "$" },
+          "in-uae": { min: 33, max: null, cur: "AED" },
+          "in-usa": { min: 77, max: null, cur: "$", flat: true },
+          "in-europe": null,
+          "out-saudi": { min: 396, max: 990, cur: "EGP" },
+          "out-uae": { min: 396, max: 990, cur: "EGP" },
+          "out-usa": null,
+          "out-europe": null,
         };
+
+        var dirSel = document.getElementById("calcDir");
+        var laneSel = document.getElementById("calcLane");
+
+        // Show only the lanes of the chosen direction; reset to the first
+        // lane of that direction and clear any previous result.
+        function syncLanes() {
+          var dir = dirSel.value;
+          var first = null;
+          for (var i = 0; i < laneSel.options.length; i++) {
+            var opt = laneSel.options[i];
+            var show = opt.value.indexOf(dir + "-") === 0;
+            opt.hidden = !show;
+            if (show && !first) first = opt;
+          }
+          if (first) laneSel.value = first.value;
+          last = null;
+          result.hidden = true;
+        }
+        dirSel.addEventListener("change", syncLanes);
+        syncLanes();
 
         function fmtKg(n) {
           return String(Math.round(n * 10) / 10);
@@ -349,8 +393,17 @@
           var lane = lanes[last.lane];
           var rangeEl = document.getElementById("calcRangeVal");
           if (lane && lane.max) {
-            rangeEl.textContent =
-              "$" + money(last.chg * lane.min) + " – $" + money(last.chg * lane.max);
+            if (lane.cur === "EGP") {
+              rangeEl.textContent =
+                money(last.chg * lane.min) +
+                " – " +
+                money(last.chg * lane.max) +
+                " " +
+                t("pg.airprice.calcEgp");
+            } else {
+              rangeEl.textContent =
+                "$" + money(last.chg * lane.min) + " – $" + money(last.chg * lane.max);
+            }
           } else if (lane && lane.min) {
             if (lane.flat) {
               // Flat "from" figure (e.g. USA: $77 for the first kg) — shown
@@ -377,9 +430,15 @@
             rangeEl.textContent = t("pg.airprice.calcNoRange");
           }
           var laneLabel = document.getElementById("calcLane").selectedOptions[0].textContent;
+          var dirLabel = dirSel.selectedOptions[0].textContent;
           var msg =
             t("pg.airprice.calcWa") +
             "\n\n" +
+            "➡️ " +
+            t("pg.airprice.calcWaDir") +
+            ": " +
+            dirLabel +
+            "\n" +
             "✈️ " +
             t("pg.airprice.calcWaLane") +
             ": " +
