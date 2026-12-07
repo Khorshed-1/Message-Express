@@ -2376,3 +2376,75 @@ a.lane-link h3 {
     font-size: 2.4rem;
   }
 }
+
+/* ---- Comparison / price tables (landing pages) ---- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 25px;
+}
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  font-size: 1rem;
+}
+.cmp-table th,
+.cmp-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+  text-align: right;
+  vertical-align: top;
+}
+.cmp-table th {
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-table tr:last-child td {
+  border-bottom: none;
+}
+.cmp-table td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+[dir="ltr"] .cmp-table th,
+[dir="ltr"] .cmp-table td {
+  text-align: left;
+}
+
+/* ---- Air freight calculator ---- */
+.calc-form {
+  margin-bottom: 25px;
+}
+.calc-error {
+  color: #d32f2f;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+.calc-result {
+  margin-top: 25px;
+  padding: 25px;
+  border: 2px solid var(--secondary-color);
+  border-radius: 15px;
+  background: #f6fff6;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.calc-row:last-of-type {
+  border-bottom: none;
+}
+.calc-row strong {
+  white-space: nowrap;
+}
+.calc-result .import-cta-btn {
+  margin-top: 20px;
+}
