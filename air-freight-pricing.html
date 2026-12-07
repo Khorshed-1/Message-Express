@@ -165,11 +165,19 @@
                 <select id="calcLane" name="lane">
                   <option value="in-china" data-i18n="pg.airprice.calcLane1">الصين ← مصر</option>
                   <option value="in-uae" data-i18n="pg.airprice.calcLane2">الإمارات ← مصر</option>
+                  <option value="in-qatar" data-i18n="pg.airprice.calcLaneInQatar">قطر ← مصر</option>
+                  <option value="in-kuwait" data-i18n="pg.airprice.calcLaneInKuwait">الكويت ← مصر</option>
+                  <option value="in-bahrain" data-i18n="pg.airprice.calcLaneInBahrain">البحرين ← مصر</option>
+                  <option value="in-oman" data-i18n="pg.airprice.calcLaneInOman">عُمان ← مصر</option>
                   <option value="in-usa" data-i18n="pg.airprice.calcLane3">أمريكا ← مصر</option>
                   <option value="in-europe" data-i18n="pg.airprice.calcLane4">أوروبا ← مصر</option>
                   <option value="in-other" data-i18n="pg.airprice.calcLaneOther">دولة أخرى</option>
                   <option value="out-saudi" data-i18n="pg.airprice.calcLaneOut1" hidden>مصر ← السعودية</option>
                   <option value="out-uae" data-i18n="pg.airprice.calcLaneOut2" hidden>مصر ← الإمارات</option>
+                  <option value="out-qatar" data-i18n="pg.airprice.calcLaneOutQatar" hidden>مصر ← قطر</option>
+                  <option value="out-kuwait" data-i18n="pg.airprice.calcLaneOutKuwait" hidden>مصر ← الكويت</option>
+                  <option value="out-bahrain" data-i18n="pg.airprice.calcLaneOutBahrain" hidden>مصر ← البحرين</option>
+                  <option value="out-oman" data-i18n="pg.airprice.calcLaneOutOman" hidden>مصر ← عُمان</option>
                   <option value="out-usa" data-i18n="pg.airprice.calcLaneOut3" hidden>مصر ← أمريكا</option>
                   <option value="out-europe" data-i18n="pg.airprice.calcLaneOut4" hidden>مصر ← أوروبا</option>
                   <option value="out-other" data-i18n="pg.airprice.calcLaneOther" hidden>دولة أخرى</option>
@@ -372,10 +380,22 @@
           // Export USA/Europe have no published rate: no-range message.
           "in-china": { min: 7.7, max: 14.3, cur: "$" },
           "in-uae": { min: 33, max: null, cur: "AED" },
+          // Gulf import lanes: no published rate — same no-range message
+          // as USA/Europe; final price on WhatsApp.
+          "in-qatar": null,
+          "in-kuwait": null,
+          "in-bahrain": null,
+          "in-oman": null,
           "in-usa": { min: 77, max: null, cur: "$", flat: true },
           "in-europe": null,
           "out-saudi": { min: 396, max: 990, cur: "EGP" },
           "out-uae": { min: 396, max: 990, cur: "EGP" },
+          // Gulf export lanes: no published rate — the 396–990 EGP/kg
+          // Saudi/UAE range is NOT extended to them.
+          "out-qatar": null,
+          "out-kuwait": null,
+          "out-bahrain": null,
+          "out-oman": null,
           "out-usa": null,
           "out-europe": null,
           // "Other country" (typed by hand): no published rate — same
@@ -409,14 +429,28 @@
 
         // Show only the lanes of the chosen direction; reset to the first
         // lane of that direction and clear any previous result.
+        // NOTE: the list is REBUILT (not filtered with the `hidden`
+        // attribute) because several browsers ignore `hidden` on <option>
+        // and show all lanes — that is how the list used to show two
+        // identical "دولة أخرى" entries. The original option elements are
+        // kept as the source of truth; their text is re-applied with t()
+        // so a direction switch after a language switch still shows the
+        // right language.
+        var laneOptions = [];
+        for (var oi = 0; oi < laneSel.options.length; oi++) {
+          laneOptions.push(laneSel.options[oi]);
+        }
         function syncLanes() {
           var dir = dirSel.value;
           var first = null;
-          for (var i = 0; i < laneSel.options.length; i++) {
-            var opt = laneSel.options[i];
-            var show = opt.value.indexOf(dir + "-") === 0;
-            opt.hidden = !show;
-            if (show && !first) first = opt;
+          while (laneSel.options.length) laneSel.remove(0);
+          for (var i = 0; i < laneOptions.length; i++) {
+            var opt = laneOptions[i];
+            if (opt.value.indexOf(dir + "-") === 0) {
+              opt.textContent = t(opt.getAttribute("data-i18n"));
+              laneSel.appendChild(opt);
+              if (!first) first = opt;
+            }
           }
           if (first) laneSel.value = first.value;
           toggleOther();
@@ -425,6 +459,21 @@
         }
         dirSel.addEventListener("change", syncLanes);
         syncLanes();
+
+        // Keep the floating back-to-top button from covering the
+        // calculator fields on mobile while the visitor is filling the
+        // form; it comes back as soon as focus leaves the form.
+        var scrollBtn = document.getElementById("scrollTopBtn");
+        if (scrollBtn) {
+          form.addEventListener("focusin", function () {
+            scrollBtn.style.display = "none";
+          });
+          form.addEventListener("focusout", function () {
+            if (!form.contains(document.activeElement)) {
+              scrollBtn.style.display = "";
+            }
+          });
+        }
 
         function fmtKg(n) {
           return String(Math.round(n * 10) / 10);
