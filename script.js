@@ -542,13 +542,13 @@ function sendWhatsAppQuote() {
   // Build WhatsApp message
   const message = `${t("msg.waQuoteIntro")}
 
-✏️ ${t("msg.waName")}: ${formData.name}
-☎️ ${t("msg.waPhone")}: ${formData.phone}
-↔️ ${t("msg.waDirection")}: ${directionLabel}
-✈️ ${t("msg.waShipType")}: ${shipTypeLabel}
+✏ ${t("msg.waName")}: ${formData.name}
+☎ ${t("msg.waPhone")}: ${formData.phone}
+↔ ${t("msg.waDirection")}: ${directionLabel}
+✈ ${t("msg.waShipType")}: ${shipTypeLabel}
 ⚑ ${t("msg.waFrom")}: ${formData.from}
 ◎ ${t("msg.waTo")}: ${formData.to}
-⚖️ ${t("msg.waWeight")}: ${formData.weight || t("msg.waNotSet")}
+⚖ ${t("msg.waWeight")}: ${formData.weight || t("msg.waNotSet")}
 ✎ ${t("msg.waDesc")}: ${formData.desc || t("msg.waNone")}`;
 
   const waURL = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(message)}`;
