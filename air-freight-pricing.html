@@ -193,15 +193,15 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="calcL" data-i18n="pg.airprice.calcL">الطول (سم)</label>
-                <input id="calcL" name="length" type="number" min="1" step="1" inputmode="decimal" placeholder="60" />
+                <input id="calcL" name="length" type="number" min="1" step="1" inputmode="decimal" data-i18n-placeholder="pg.airprice.calcLPh" placeholder="مثال: 60" />
               </div>
               <div class="form-group">
                 <label for="calcWi" data-i18n="pg.airprice.calcWi">العرض (سم)</label>
-                <input id="calcWi" name="width" type="number" min="1" step="1" inputmode="decimal" placeholder="40" />
+                <input id="calcWi" name="width" type="number" min="1" step="1" inputmode="decimal" data-i18n-placeholder="pg.airprice.calcWiPh" placeholder="مثال: 40" />
               </div>
               <div class="form-group">
                 <label for="calcH" data-i18n="pg.airprice.calcH">الارتفاع (سم)</label>
-                <input id="calcH" name="height" type="number" min="1" step="1" inputmode="decimal" placeholder="40" />
+                <input id="calcH" name="height" type="number" min="1" step="1" inputmode="decimal" data-i18n-placeholder="pg.airprice.calcHPh" placeholder="مثال: 40" />
               </div>
             </div>
             <p id="calcError" class="calc-error" data-i18n="pg.airprice.calcErr" hidden>من فضلك أدخل الوزن والأبعاد بأرقام صحيحة أكبر من صفر.</p>
@@ -484,6 +484,7 @@
 
         function render() {
           if (!last) return;
+          var isEn = document.documentElement.lang === "en";
           document.getElementById("calcVolVal").textContent =
             fmtKg(last.vol) + " " + t("pg.airprice.calcKg");
           document.getElementById("calcChgVal").textContent =
@@ -534,7 +535,6 @@
           // "Other country": use the typed country name in the WhatsApp
           // message (Egypt → country for export, country → Egypt for
           // import), matching the arrow style of the listed lane labels.
-          var isEn = document.documentElement.lang === "en";
           var laneLabel;
           if (isOtherLane(last.lane)) {
             var country = otherInput.value.trim();
