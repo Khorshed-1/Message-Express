@@ -793,3 +793,130 @@ window.addEventListener("unhandledrejection", (event) => {
   console.error("Unhandled promise rejection:", event.reason);
   // TODO: Send to error tracking service
 });
+
+// ==================== Holiday effects (temporary: New Year / Christmas) ====================
+// Added 2026-12-11 at Youssef's request. Remove this whole block after New Year,
+// together with the holiday CSS block in styles.css and the holiday.greeting
+// keys in i18n.js.
+(function initHolidayEffects() {
+  function buildLights(container) {
+    container.innerHTML = "";
+    var count = Math.max(12, Math.ceil(window.innerWidth / 30) + 2);
+    for (var i = 0; i < count; i++) {
+      var bulb = document.createElement("span");
+      bulb.className = "holiday-bulb c" + (i % 5);
+      bulb.style.animationDelay = (Math.random() * 1.6).toFixed(2) + "s";
+      container.appendChild(bulb);
+    }
+  }
+
+  function startSnow() {
+    var canvas = document.createElement("canvas");
+    canvas.className = "holiday-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    var flakes = [];
+    var running = true;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      var count = Math.min(90, Math.max(30, Math.floor(window.innerWidth / 14)));
+      flakes = [];
+      for (var i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1 + Math.random() * 2.2,
+          speed: 0.4 + Math.random() * 1.0,
+          drift: Math.random() * Math.PI * 2,
+          sway: 0.3 + Math.random() * 0.7,
+          opacity: 0.45 + Math.random() * 0.45
+        });
+      }
+    }
+
+    function tick() {
+      if (!running) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.speed;
+        f.drift += 0.008;
+        f.x += Math.sin(f.drift) * f.sway * 0.4;
+        if (f.y > canvas.height + 4) {
+          f.y = -4;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 4) f.x = -4;
+        if (f.x < -4) f.x = canvas.width + 4;
+        ctx.globalAlpha = f.opacity;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+
+    resize();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    });
+    document.addEventListener("visibilitychange", function () {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(tick);
+    });
+    requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (document.querySelector(".holiday-bar")) return;
+
+    var bar = document.createElement("div");
+    bar.className = "holiday-bar";
+    var greeting = document.createElement("span");
+    greeting.className = "holiday-greeting";
+    greeting.setAttribute("data-i18n", "holiday.greeting");
+    greeting.textContent =
+      typeof t === "function" ? t("holiday.greeting") : "Happy New Year";
+    bar.appendChild(greeting);
+    var lights = document.createElement("div");
+    lights.className = "holiday-lights";
+    lights.setAttribute("aria-hidden", "true");
+    bar.appendChild(lights);
+    document.body.insertBefore(bar, document.body.firstChild);
+    buildLights(lights);
+    var lightsTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(lightsTimer);
+      lightsTimer = setTimeout(function () {
+        buildLights(lights);
+      }, 200);
+    });
+
+    var logo = document.querySelector(".logo");
+    if (logo) {
+      var hat = document.createElement("span");
+      hat.className = "holiday-hat";
+      hat.setAttribute("aria-hidden", "true");
+      hat.innerHTML =
+        '<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 40 C16 20 32 10 50 8 C42 18 38 28 40 40 Z" fill="#d32f2f"/><circle cx="51" cy="8" r="6" fill="#ffffff"/><rect x="6" y="38" width="40" height="9" rx="4.5" fill="#ffffff"/></svg>';
+      logo.appendChild(hat);
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      startSnow();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
