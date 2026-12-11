@@ -3631,10 +3631,16 @@ body { padding-top: 116px; }
 }
 @media (max-width: 768px) {
   body { padding-top: 106px; }
-  nav { top: 106px; }
+  header nav { top: 106px; }
   nav ul, .nav-menu { max-height: calc(100vh - 106px); }
+  .mobile-menu-toggle { top: 57px; }
   .holiday-hat { width: 34px; top: -12px; }
   .holiday-greeting { font-size: 0.85rem; }
+}
+@media (max-width: 480px) {
+  body { padding-top: 101px; }
+  header nav { top: 101px; }
+  nav ul, .nav-menu { max-height: calc(100vh - 101px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .holiday-bulb { animation: none; }
