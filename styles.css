@@ -3611,7 +3611,7 @@ body { padding-top: 116px; }
 .holiday-hat {
   position: absolute;
   top: -16px;
-  inset-inline-start: -8px;
+  left: -8px;
   width: 42px;
   z-index: 2;
   pointer-events: none;
