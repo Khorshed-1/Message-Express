@@ -642,6 +642,15 @@ function initSmoothScroll() {
       // would preventDefault() an external link and silently kill it.
       if (!href || href === "#" || !href.startsWith("#")) return;
 
+      // Dropdown parents ("الوارد") expand their submenu on mobile instead
+      // of navigating — don't smooth-scroll the page behind the open menu.
+      if (
+        this.classList.contains("dropdown-toggle") &&
+        document.querySelector("nav ul.active")
+      ) {
+        return;
+      }
+
       const targetSection = document.querySelector(href);
       if (!targetSection) return;
 
