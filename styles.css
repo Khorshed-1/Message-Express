@@ -3533,6 +3533,17 @@ a.lane-link h3 {
   grid-column: 1 / -1;
 }
 
+/* Anchor jumps (e.g. /#import, /#services) land below the fixed header
+   instead of sliding underneath it. The holiday block below adds the
+   greeting bar's height on top of these values while it is installed. */
+html { scroll-padding-top: 120px; }
+@media (max-width: 768px) {
+  html { scroll-padding-top: 86px; }
+}
+@media (max-width: 480px) {
+  html { scroll-padding-top: 81px; }
+}
+
 /* ==================== Holiday effects (temporary: New Year / Christmas) ====================
    Added 2026-12-11 at Youssef's request. Remove this whole block after New Year,
    together with the holiday block in script.js and the holiday.greeting keys
@@ -3606,6 +3617,7 @@ a.lane-link h3 {
 }
 header { top: 36px; }
 body { padding-top: 116px; }
+html { scroll-padding-top: 156px; }
 .skip-link:focus { top: 36px; }
 .logo { position: relative; }
 .holiday-hat {
@@ -3631,6 +3643,7 @@ body { padding-top: 116px; }
 }
 @media (max-width: 768px) {
   body { padding-top: 106px; }
+  html { scroll-padding-top: 122px; }
   header nav { top: 106px; }
   nav ul, .nav-menu { max-height: calc(100vh - 106px); }
   .mobile-menu-toggle { top: 57px; }
@@ -3639,6 +3652,7 @@ body { padding-top: 116px; }
 }
 @media (max-width: 480px) {
   body { padding-top: 101px; }
+  html { scroll-padding-top: 117px; }
   header nav { top: 101px; }
   nav ul, .nav-menu { max-height: calc(100vh - 101px); }
 }
