@@ -3532,3 +3532,110 @@ a.lane-link h3 {
 .import-grid .import-card-wide {
   grid-column: 1 / -1;
 }
+
+/* ==================== Holiday effects (temporary: New Year / Christmas) ====================
+   Added 2026-12-11 at Youssef's request. Remove this whole block after New Year,
+   together with the holiday block in script.js and the holiday.greeting keys
+   in i18n.js. */
+.holiday-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #071a3d, #003399 50%, #071a3d);
+  color: #fff;
+}
+.holiday-greeting {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+.holiday-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.holiday-lights::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.holiday-bulb {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  animation: holiday-twinkle 1.6s ease-in-out infinite alternate;
+}
+.holiday-bulb::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 5px;
+  background: #222;
+  border-radius: 1px;
+}
+.holiday-bulb.c0 { background: #ff5252; box-shadow: 0 0 8px 2px rgba(255, 82, 82, 0.8); }
+.holiday-bulb.c1 { background: #ffd740; box-shadow: 0 0 8px 2px rgba(255, 215, 64, 0.8); }
+.holiday-bulb.c2 { background: #69f0ae; box-shadow: 0 0 8px 2px rgba(105, 240, 174, 0.8); }
+.holiday-bulb.c3 { background: #40c4ff; box-shadow: 0 0 8px 2px rgba(64, 196, 255, 0.8); }
+.holiday-bulb.c4 { background: #ff80ab; box-shadow: 0 0 8px 2px rgba(255, 128, 171, 0.8); }
+@keyframes holiday-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+header { top: 36px; }
+body { padding-top: 116px; }
+.skip-link:focus { top: 36px; }
+.logo { position: relative; }
+.holiday-hat {
+  position: absolute;
+  top: -16px;
+  inset-inline-start: -8px;
+  width: 42px;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+.holiday-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  body { padding-top: 106px; }
+  nav { top: 106px; }
+  nav ul, .nav-menu { max-height: calc(100vh - 106px); }
+  .holiday-hat { width: 34px; top: -12px; }
+  .holiday-greeting { font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb { animation: none; }
+}
