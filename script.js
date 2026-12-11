@@ -909,6 +909,36 @@ window.addEventListener("unhandledrejection", (event) => {
       logo.appendChild(hat);
     }
 
+    // The header hides/shows on scroll via an inline transform. A transformed
+    // ancestor becomes the containing block for fixed descendants, so once the
+    // visitor scrolls, the hamburger toggle and the mobile nav panel (both
+    // fixed, inside the header) would measure their top from the header's top
+    // edge instead of the viewport — landing 36px (the greeting bar height)
+    // too low. While the transform is present, use the pre-holiday offsets;
+    // the header's own 36px shift then puts them back in the right place.
+    var header = document.querySelector("header");
+    var toggle = document.querySelector(".mobile-menu-toggle");
+    var nav = document.querySelector("header nav");
+    if (header && (toggle || nav)) {
+      var syncOffsets = function () {
+        var shifted = !!header.style.transform;
+        if (toggle) toggle.style.top = shifted ? "21px" : "";
+        if (nav) {
+          nav.style.top = shifted
+            ? window.innerWidth <= 480
+              ? "65px"
+              : "70px"
+            : "";
+        }
+      };
+      new MutationObserver(syncOffsets).observe(header, {
+        attributes: true,
+        attributeFilter: ["style"]
+      });
+      window.addEventListener("resize", syncOffsets);
+      syncOffsets();
+    }
+
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       startSnow();
     }
