@@ -658,7 +658,11 @@ function initSmoothScroll() {
 
       const header = document.querySelector("header");
       const headerHeight = header?.offsetHeight || 0;
-      const targetPosition = targetSection.offsetTop - headerHeight - 20;
+      // Temporary holiday greeting bar sits above the header when installed.
+      const barHeight =
+        document.querySelector(".holiday-bar")?.offsetHeight || 0;
+      const targetPosition =
+        targetSection.offsetTop - headerHeight - barHeight - 20;
 
       window.scrollTo({
         top: targetPosition,
