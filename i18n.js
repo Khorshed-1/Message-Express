@@ -122,7 +122,7 @@ const I18N = {
 
     "import.west.title": "أمريكا وأوروبا",
     "import.west.desc":
-      "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا SkyNet دون تحميلك مصاريف التخليص الجمركي.",
+      "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا SkyNet.",
     "import.west.tag": "عبر وكيلنا SkyNet",
 
     "import.docs.title": "المستندات المطلوبة للاستيراد",
@@ -467,7 +467,7 @@ const I18N = {
 
     "import.west.title": "USA & Europe",
     "import.west.desc":
-      "Amazon US purchases shipped to Egypt, plus European origins via our agent SkyNet — with no customs clearance charges passed on to you.",
+      "Amazon US purchases shipped to Egypt, plus shipping from Europe via our agent SkyNet.",
     "import.west.tag": "Via our agent SkyNet",
 
     "import.docs.title": "Documents Required to Import",
