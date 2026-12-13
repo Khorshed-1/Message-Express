@@ -241,9 +241,14 @@ function selectCompany(name, logo) {
   lastSkynetData = null;
   lastSkynetError = null;
 
-  // Focus on tracking number input
+  // Focus on tracking number input (desktop only: on phones the delayed
+  // programmatic focus selects the box without opening the keyboard, and
+  // tapping the already-focused box then does nothing — let the tap do it)
   const trackingNumberInput = document.getElementById("trackingNumber");
-  if (trackingNumberInput) {
+  if (
+    trackingNumberInput &&
+    window.matchMedia("(min-width: 769px)").matches
+  ) {
     setTimeout(() => trackingNumberInput.focus(), 100);
   }
 }
