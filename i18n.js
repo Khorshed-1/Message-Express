@@ -122,7 +122,7 @@ const I18N = {
 
     "import.west.title": "أمريكا وأوروبا",
     "import.west.desc":
-      "وارد من أمريكا وأوروبا وكل دول العالم على كل شركات الشحن، مع التجميع والتخليص الجمركي والتوصيل حتى الباب في مصر.",
+      "وارد من أمريكا وأوروبا وكل دول العالم، مع التجميع والتخليص الجمركي والتوصيل حتى الباب في مصر.",
     "import.west.tag": "من كل دول العالم",
 
     "import.docs.title": "المستندات المطلوبة للاستيراد",
@@ -467,7 +467,7 @@ const I18N = {
 
     "import.west.title": "USA & Europe",
     "import.west.desc":
-      "Import from the USA, Europe and countries worldwide on all carriers, with consolidation, customs clearance and door-to-door delivery in Egypt.",
+      "Import from the USA, Europe and countries worldwide, with consolidation, customs clearance and door-to-door delivery in Egypt.",
     "import.west.tag": "From countries worldwide",
 
     "import.docs.title": "Documents Required to Import",
