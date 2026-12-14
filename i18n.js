@@ -99,7 +99,7 @@ const I18N = {
 
     "services.exportCard.title": "الشحن الصادر من مصر",
     "services.exportCard.desc":
-      "شحن صادر من مصر إلى كل دول العالم: السعودية والإمارات وأمريكا وأوروبا — بري وجوي وبحري، مع التخليص الجمركي والتوصيل حتى الباب.",
+      "شحن صادر من مصر إلى كل دول العالم: السعودية والإمارات وأمريكا وأوروبا — بري وجوي وبحري، مع التخليص الجمركي والتوصيل حتى الباب. وشحن إلى مخازن أمازون أمريكا، وإلى أوروبا عبر وكيلنا SkyNet دون مصاريف تخليص.",
     "services.exportCard.imgAlt": "الشحن الصادر من مصر إلى العالم",
     "services.exportCard.btnAria": "اعرف المزيد عن الشحن الصادر من مصر",
 
@@ -122,8 +122,8 @@ const I18N = {
 
     "import.west.title": "أمريكا وأوروبا",
     "import.west.desc":
-      "شحن مشتريات أمازون أمريكا إلى مصر، وشحن من دول أوروبا عبر وكيلنا SkyNet.",
-    "import.west.tag": "عبر وكيلنا SkyNet",
+      "وارد من أمريكا وأوروبا وكل دول العالم على كل شركات الشحن، مع التجميع والتخليص الجمركي والتوصيل حتى الباب في مصر.",
+    "import.west.tag": "من كل دول العالم",
 
     "import.docs.title": "المستندات المطلوبة للاستيراد",
     "import.docs.desc":
@@ -444,7 +444,7 @@ const I18N = {
 
     "services.exportCard.title": "Export Shipping from Egypt",
     "services.exportCard.desc":
-      "Outbound shipping from Egypt to the world: Saudi Arabia, the UAE, the USA and Europe — land, air and sea, with customs clearance and delivery to your door.",
+      "Outbound shipping from Egypt to the world: Saudi Arabia, the UAE, the USA and Europe — land, air and sea, with customs clearance and delivery to your door. Plus shipping to Amazon US warehouses, and to Europe via our agent SkyNet with no clearance charges.",
     "services.exportCard.imgAlt": "Export shipping from Egypt to the world",
     "services.exportCard.btnAria": "Learn more about export shipping from Egypt",
 
@@ -467,8 +467,8 @@ const I18N = {
 
     "import.west.title": "USA & Europe",
     "import.west.desc":
-      "Amazon US purchases shipped to Egypt, plus shipping from Europe via our agent SkyNet.",
-    "import.west.tag": "Via our agent SkyNet",
+      "Import from the USA, Europe and countries worldwide on all carriers, with consolidation, customs clearance and door-to-door delivery in Egypt.",
+    "import.west.tag": "From countries worldwide",
 
     "import.docs.title": "Documents Required to Import",
     "import.docs.desc":
