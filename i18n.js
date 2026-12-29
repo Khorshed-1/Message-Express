@@ -272,6 +272,9 @@ const I18N = {
     "faq.q8": "كيف تُحسب تكلفة الشحن؟",
     "faq.a8":
       "على أساس الوزن الفعلي أو الحجمي أيهما أكبر، ووسيلة الشحن، والوجهة، وطبيعة البضاعة، بالإضافة إلى الخدمات الإضافية مثل التخليص والتوصيل.",
+    "faq.q9": "هل تشحنون إلى مخازن أمازون أمريكا؟",
+    "faq.a9":
+      "نعم، الشحن إلى مخازن أمازون في أمريكا من خدمات الصادر عندنا. أرسل لنا نوع المنتج والوزن والأبعاد على واتساب 01550564589 ونؤكد لك السعر والمدة قبل الشحن.",
 
     /* ---------- Contact ---------- */
     "contact.title": "تواصل معنا",
@@ -620,6 +623,9 @@ const I18N = {
     "faq.q8": "How is shipping cost calculated?",
     "faq.a8":
       "On actual or volumetric weight, whichever is greater, plus shipping mode, destination and the nature of the goods — along with any extras such as clearance and delivery.",
+    "faq.q9": "Do you ship to Amazon warehouses in the USA?",
+    "faq.a9":
+      "Yes — shipping to Amazon's warehouses in the USA is one of our export services. Send us the product type, weight and dimensions on WhatsApp at 01550564589 and we'll confirm the price and transit time before shipping.",
 
     /* ---------- Contact ---------- */
     "contact.title": "Contact Us",
