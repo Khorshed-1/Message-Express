@@ -1,0 +1,38 @@
+# Message Express — مسج اكسبريس للشحن الدولي
+
+> Message Express is an international shipping company in 6th of October City, Egypt (postal licence 64). It handles export and import freight by air, sea and land, with customs clearance and door-to-door delivery in Egypt.
+> شركة Message Express للشحن الدولي في 6 أكتوبر، مصر (رخصة بريد 64). شحن دولي صادر ووارد جوي وبحري وبري، مع التخليص الجمركي والتوصيل حتى الباب داخل مصر.
+
+## Contact / التواصل
+
+- Address: 263 Central Corridor, Medan El Nagda, Third District, opposite B.TECH, 6th of October City, Giza, Egypt — 263 المحور المركزي، ميدان النجدة، الحي الثالث، أمام بي.تك، 6 أكتوبر
+- Phone / WhatsApp: 01550564589 (+20 155 056 4589)
+- Website: https://message-express.vercel.app/
+- Google Maps: https://maps.app.goo.gl/DrrsHL67AtoW55Ro6
+- Working hours: 12:00–20:00 daily except Friday (closed) — يوميًا 12 ظهرًا إلى 8 مساءً، الجمعة مغلق
+
+## Services / الخدمات
+
+- Import to Egypt (وارد إلى مصر): from China, the UAE, the USA, Europe and countries worldwide — consolidation, air/sea freight, customs clearance (ACID/ACI documents), door-to-door delivery in Egypt.
+- Export from Egypt (صادر من مصر): to Saudi Arabia, the UAE, the Gulf (Qatar, Kuwait, Bahrain, Oman), the USA and Europe, by air, sea and land.
+- Shipping to Amazon warehouses in the USA (الشحن إلى مخازن أمازون أمريكا): an export service for sellers shipping products from Egypt to Amazon's US fulfilment warehouses.
+- Shipping to Europe via SkyNet (الشحن إلى أوروبا عبر SkyNet): an export service with no customs-clearance charges passed to the customer.
+- Air freight (الشحن الجوي): lanes, transit times, volumetric weight (dimensions in cm ÷ 5000), AWB tracking.
+- Customs clearance and import documents (التخليص الجمركي ومستندات الاستيراد): ACID through Nafeza, ACI for air freight, CargoX document upload.
+- Shipment tracking (تتبع الشحنة): DHL, Aramex, FedEx, UPS and SkyNet tracking numbers.
+
+## Pricing / الأسعار
+
+Prices are not fixed: they change daily with the exchange rate, weight and carrier. The website shows dated indicative market ranges only; the exact price is confirmed on WhatsApp (01550564589) after the customer sends the weight and details.
+الأسعار ليست ثابتة: تتغير يوميًا حسب سعر الصرف والوزن وشركة الشحن. الموقع يعرض نطاقات استرشادية مؤرخة فقط، والسعر النهائي يُؤكد على واتساب بعد إرسال الوزن والتفاصيل.
+
+## Pages / الصفحات
+
+- [Homepage](https://message-express.vercel.app/): services overview, quote form, tracking, FAQ
+- [Import from China](https://message-express.vercel.app/import-from-china): الاستيراد والشحن من الصين إلى مصر
+- [Import from the UAE](https://message-express.vercel.app/import-from-uae): الاستيراد والشحن من الإمارات إلى مصر
+- [Import documents](https://message-express.vercel.app/import-documents): المستندات المطلوبة للاستيراد إلى مصر وACID
+- [Air freight](https://message-express.vercel.app/air-freight): الشحن الجوي والمسارات والمدد
+- [Air freight pricing calculator](https://message-express.vercel.app/air-freight-pricing): احتساب السعر التقريبي للشحن الجوي صادر ووارد
+- [Shipping to Saudi Arabia](https://message-express.vercel.app/shipping-to-saudi): الشحن من مصر إلى السعودية
+- [Export from Egypt](https://message-express.vercel.app/shipping-from-egypt): الشحن الصادر من مصر إلى كل دول العالم، ومنه مخازن أمازون أمريكا وأوروبا عبر SkyNet
