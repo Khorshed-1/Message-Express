@@ -32,7 +32,6 @@ const I18N = {
     "lang.toggleAria": "Switch to English",
 
     /* ---------- Holiday (temporary) ---------- */
-    "holiday.greeting": "كل عام وأنتم بخير",
 
     /* ---------- Navigation ---------- */
     "nav.home": "الرئيسية",
@@ -379,7 +378,6 @@ const I18N = {
     "lang.toggleAria": "التبديل إلى العربية",
 
     /* ---------- Holiday (temporary) ---------- */
-    "holiday.greeting": "Happy New Year",
 
     /* ---------- Navigation ---------- */
     "nav.home": "Home",
