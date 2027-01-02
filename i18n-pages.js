@@ -889,7 +889,7 @@ Object.assign(I18N.en, {
    (or keep as extra Object.assign calls at end of file - same effect). */
 
 Object.assign(I18N.ar, {
-  "nav.guides": "الأدلة",
+  "nav.guides": "أدلة الشحن",
   "pg.guides.title": "أدلة الشحن الدولي | شروحات عملية من Message Express",
   "pg.guides.meta": "أدلة عملية للشحن الدولي من مصر وإليها: الشحن إلى مخازن أمازون أمريكا، الصادر إلى أوروبا عبر SkyNet، الاستيراد من الصين والإمارات، الوزن الحجمي، رقم ACID، والممنوعات — من Message Express، رخصة بريد 64.",
   "pg.guides.h1": "أدلة الشحن الدولي",
@@ -976,7 +976,7 @@ Object.assign(I18N.ar, {
 });
 
 Object.assign(I18N.en, {
-  "nav.guides": "Guides",
+  "nav.guides": "Shipping Guides",
   "pg.guides.title": "International Shipping Guides | Practical How-Tos from Message Express",
   "pg.guides.meta": "Practical guides to shipping from and to Egypt: Amazon US warehouses, export to Europe via SkyNet, importing from China and the UAE, volumetric weight, ACID, and prohibited items — from Message Express, Postal Licence No. 64.",
   "pg.guides.h1": "International Shipping Guides",
