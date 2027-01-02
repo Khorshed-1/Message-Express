@@ -759,7 +759,14 @@ function applyLanguage(lang) {
 
   // Content that legitimately contains markup (e.g. a required asterisk)
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    let html = t(el.getAttribute("data-i18n-html"));
+    if (currentLang === "en") {
+      // Keep internal links inside the English pages (/en/...)
+      html = html
+        .replace(/href="\/(#[^"]*)"/g, 'href="/en$1"')
+        .replace(/href="\/([a-z0-9-]+(?:#[^"]*)?)"/g, 'href="/en/$1"');
+    }
+    el.innerHTML = html;
   });
 
   // Attributes
@@ -805,9 +812,16 @@ function toggleLanguage() {
 }
 
 function initI18n() {
-  applyLanguage(getSavedLang());
+  // Separate Arabic/English URLs: the page's own lang attribute decides.
+  // Arabic pages live at the original URLs, English under /en/... — the
+  // language toggle is a real link to the other version, so a saved
+  // preference must never flip a page away from its URL's language.
+  const pageLang = document.documentElement.getAttribute("lang");
+  applyLanguage(pageLang === "en" || pageLang === "ar" ? pageLang : getSavedLang());
   const toggle = document.getElementById("langToggle");
-  if (toggle) toggle.addEventListener("click", toggleLanguage);
+  if (toggle && toggle.tagName !== "A") {
+    toggle.addEventListener("click", toggleLanguage);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initI18n);

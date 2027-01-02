@@ -1692,6 +1692,8 @@ footer {
 
 /* ---------- Language toggle ---------- */
 .lang-toggle {
+  display: inline-block;
+  text-decoration: none;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 700;

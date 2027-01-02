@@ -24,7 +24,7 @@
 ## Pricing / الأسعار
 
 Prices are not fixed: they vary by country, postal code and weight. The website shows older indicative market ranges for a rough guide only, not final prices; the exact price is confirmed on WhatsApp (01550564589) after the customer sends the destination, postal code, weight and details.
-الأسعار ليست ثابتة: تتغير يوميًا حسب سعر الصرف والوزن وشركة الشحن. الموقع يعرض نطاقات استرشادية مؤرخة فقط، والسعر النهائي يُؤكد على واتساب بعد إرسال الوزن والتفاصيل.
+الأسعار ليست ثابتة: تتغير يوميًا حسب سعر الصرف والوزن وشركة الشحن. الموقع يعرض نطاقات استرشادية قديمة للتقريب فقط وليست سعراً نهائياً، والسعر الحقيقي يتحدد حسب الدولة والبوستال كود والوزن ويُؤكد على واتساب بعد إرسال التفاصيل.
 
 ## Pages / الصفحات
 
@@ -36,3 +36,21 @@ Prices are not fixed: they vary by country, postal code and weight. The website 
 - [Air freight pricing calculator](https://message-express.vercel.app/air-freight-pricing): احتساب السعر التقريبي للشحن الجوي صادر ووارد
 - [Shipping to Saudi Arabia](https://message-express.vercel.app/shipping-to-saudi): الشحن من مصر إلى السعودية
 - [Export from Egypt](https://message-express.vercel.app/shipping-from-egypt): الشحن الصادر من مصر إلى كل دول العالم، ومنه مخازن أمازون أمريكا وأوروبا عبر SkyNet
+- [Shipping guides](https://message-express.vercel.app/guides): أدلة الشحن الدولي
+- [Shipping to Amazon warehouses guide](https://message-express.vercel.app/guide-amazon-warehouses): دليل الشحن إلى مخازن أمازون أمريكا
+
+## English pages
+
+Every page also exists in English under /en (Arabic is the default at the original URLs; the English homepage is https://message-express.vercel.app/en).
+
+- [Homepage: services overview, quote form, tracking, FAQ](https://message-express.vercel.app/en)
+- [Air freight lanes, transit times and AWB](https://message-express.vercel.app/en/air-freight)
+- [Air freight pricing calculator (export and import)](https://message-express.vercel.app/en/air-freight-pricing)
+- [Guide: shipping from Egypt to Amazon warehouses in the USA](https://message-express.vercel.app/en/guide-amazon-warehouses)
+- [Guide: export shipping from Egypt to Europe via SkyNet](https://message-express.vercel.app/en/guide-skynet-europe)
+- [Shipping guides index](https://message-express.vercel.app/en/guides)
+- [Documents required to import into Egypt, ACID/ACI](https://message-express.vercel.app/en/import-documents)
+- [Import and shipping from China to Egypt](https://message-express.vercel.app/en/import-from-china)
+- [Import and shipping from the UAE (Dubai) to Egypt](https://message-express.vercel.app/en/import-from-uae)
+- [Export from Egypt worldwide, incl. Amazon US warehouses and SkyNet Europe](https://message-express.vercel.app/en/shipping-from-egypt)
+- [Shipping from Egypt to Saudi Arabia and the Gulf](https://message-express.vercel.app/en/shipping-to-saudi)
