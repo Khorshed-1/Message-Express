@@ -36,6 +36,7 @@ const I18N = {
     /* ---------- Navigation ---------- */
     "nav.home": "الرئيسية",
     "nav.services": "خدماتنا",
+    "nav.guides": "الأدلة",
     "nav.import": "الوارد",
     "nav.export": "الصادر",
     "nav.airFreight": "الشحن الجوي",
@@ -383,6 +384,7 @@ const I18N = {
     /* ---------- Navigation ---------- */
     "nav.home": "Home",
     "nav.services": "Services",
+    "nav.guides": "Guides",
     "nav.import": "Import",
     "nav.export": "Export",
     "nav.airFreight": "Air Freight",
