@@ -23,7 +23,7 @@
 
 ## Pricing / الأسعار
 
-Prices are not fixed: they change daily with the exchange rate, weight and carrier. The website shows dated indicative market ranges only; the exact price is confirmed on WhatsApp (01550564589) after the customer sends the weight and details.
+Prices are not fixed: they vary by country, postal code and weight. The website shows older indicative market ranges for a rough guide only, not final prices; the exact price is confirmed on WhatsApp (01550564589) after the customer sends the destination, postal code, weight and details.
 الأسعار ليست ثابتة: تتغير يوميًا حسب سعر الصرف والوزن وشركة الشحن. الموقع يعرض نطاقات استرشادية مؤرخة فقط، والسعر النهائي يُؤكد على واتساب بعد إرسال الوزن والتفاصيل.
 
 ## Pages / الصفحات
